@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 客戶屬性分析 × 陌生開發規劃｜大豐環保 行銷部</title>
+<style>
+:root{
+  --plane:#f9f9f7; --surface:#ffffff; --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --line:#e1e0d9; --ring:rgba(11,11,11,.08); --base:#c3c2b7;
+  --blue:#2a78d6; --blue-l:#86b6ef; --blue-d:#184f95; --aqua:#1baf7a;
+  --good:#0ca30c; --warn:#eda100; --crit:#d03b3b;
+  --track:#eef0f2;
+}
+@media (prefers-color-scheme:dark){
+  :root{--plane:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink2:#c3c2b7;--muted:#898781;
+    --line:#2c2c2a;--ring:rgba(255,255,255,.10);--base:#383835;
+    --blue:#3987e5;--blue-l:#5598e7;--blue-d:#9ec5f4;--aqua:#199e70;--track:#262624;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--plane);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+header .kick{font-size:13px;color:var(--muted);letter-spacing:.08em}
+h1{font-size:26px;font-weight:650;letter-spacing:-.01em;margin:6px 0 4px}
+.sub{color:var(--ink2);font-size:15px;margin:0 0 4px}
+.stamp{color:var(--muted);font-size:12.5px;margin-top:8px}
+section{margin-top:40px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+h2{font-size:20px;font-weight:640;letter-spacing:-.01em;margin:6px 0 18px}
+h3{font-size:15px;font-weight:620;margin:0 0 12px;color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:16px;padding:20px 22px;margin:14px 0;
+  box-shadow:0 1px 2px rgba(11,11,11,.03)}
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--ring);border-radius:14px;padding:16px 16px}
+.kpi .v{font-size:28px;font-weight:680;letter-spacing:-.02em}
+.kpi .l{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:6px}
+/* bar rows */
+.bars{display:flex;flex-direction:column;gap:11px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}
+.row .name{font-size:13px;color:var(--ink2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;background:var(--track);border-radius:6px;height:26px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 5px 5px 0;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:9px;color:#fff;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;min-width:34px}
+.fill.blue{background:var(--blue)} .fill.aqua{background:var(--aqua)}
+.fill.d{background:var(--blue-d)} .fill.l{background:var(--blue-l);color:var(--ink)}
+.fill.g{background:var(--good)} .fill.gray{background:var(--base);color:var(--ink)}
+.lbl-out{font-size:12.5px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;padding-left:2px;white-space:nowrap}
+.barwrap{display:flex;align-items:center;gap:9px}
+.barwrap .track{flex:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:680px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.row{grid-template-columns:96px 1fr}}
+.cap{font-size:12px;color:var(--muted);margin-top:12px}
+/* insight / list */
+ul.clean{margin:6px 0 0;padding-left:0;list-style:none}
+ul.clean li{position:relative;padding-left:20px;margin:8px 0;font-size:14px;color:var(--ink2)}
+ul.clean li::before{content:"";position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+ul.clean li b{color:var(--ink);font-weight:620}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 9px;border-radius:999px;vertical-align:middle}
+.t-win{background:rgba(12,163,12,.12);color:var(--good)} .t-hot{background:rgba(42,120,214,.12);color:var(--blue)}
+.t-low{background:rgba(137,135,129,.16);color:var(--muted)}
+/* details */
+details{background:var(--surface);border:1px solid var(--ring);border-radius:14px;margin:12px 0;overflow:hidden}
+details[open]{box-shadow:0 1px 3px rgba(11,11,11,.05)}
+summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+details[open] summary .chev{transform:rotate(90deg)}
+.tier{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;color:#fff}
+.tier1{background:var(--blue)} .tier2{background:var(--aqua)} .tier3{background:var(--muted)}
+.dbody{padding:2px 20px 20px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:4px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.05em;color:var(--muted);font-weight:600;text-transform:uppercase}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font-size:12px;color:var(--ink2);background:var(--track);border-radius:8px;padding:2px 8px;display:inline-block;margin:2px 3px 2px 0}
+.wide-scroll{overflow-x:auto}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.hl{background:var(--surface);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0}
+.hl b{color:var(--ink)}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:22px;position:sticky;top:0;z-index:20;
+  background:var(--plane);flex-wrap:wrap}
+.tab{appearance:none;border:0;background:none;font:inherit;cursor:pointer;padding:13px 18px;font-size:14.5px;
+  font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.tab:hover{color:var(--ink)}
+.tab .i{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:6px;
+  background:var(--track);font-size:12px;margin-right:7px}
+.tab[aria-selected="true"] .i{background:var(--blue);color:#fff}
+.tabpane{display:none}
+.tabpane.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* service modules */
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mod{border:1px solid var(--ring);border-radius:12px;padding:14px 16px;background:var(--plane)}
+.mod .mh{display:flex;align-items:center;gap:10px;font-weight:650;font-size:14.5px;color:var(--ink)}
+.mod .mn{width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;color:#fff;font-size:13px;font-weight:700;flex:none}
+.mod.m1 .mn{background:var(--blue)} .mod.m2 .mn{background:var(--aqua)}
+.mod.m3 .mn{background:var(--warn)} .mod.m4 .mn{background:var(--blue-d)}
+.mod .ms{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.55}
+.mm{font-weight:700;font-variant-numeric:tabular-nums}
+.mm1{color:var(--blue)} .mm2{color:var(--aqua)} .mm3{color:var(--warn)} .mm4{color:var(--blue-d)}
+@media(max-width:680px){.mods{grid-template-columns:1fr}}
+/* ===== 本週報告視覺強化 ===== */
+.hero-band{border-radius:14px;padding:18px 22px;margin:6px 0 18px;
+  background:linear-gradient(100deg,#0f5132,#0ca30c);color:#fff}
+.hero-band .t{font-size:12.5px;letter-spacing:.1em;opacity:.85;margin-bottom:8px}
+.hero-band .row{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+.hero-band .m{font-size:14px;opacity:.92}
+.hero-band .m b{font-size:23px;font-weight:750;color:#fff;letter-spacing:-.01em}
+@media (prefers-color-scheme:dark){.hero-band{background:linear-gradient(100deg,#0a3d26,#0a7d38)}}
+/* 卡片左側色帶 + 標題圖示 */
+.card.acc{border-left:4px solid var(--line)}
+.card.acc-green{border-left:4px solid var(--good)}
+.card.acc-blue{border-left:4px solid var(--blue)}
+.card.acc-amber{border-left:4px solid var(--warn)}
+.card.acc-red{border-left:4px solid var(--crit)}
+.card.acc-gray{border-left:4px solid var(--base)}
+.card h3 .ic{margin-right:7px}
+/* KPI 卡語意色 */
+.kpi.k-green .v{color:var(--good)} .kpi.k-blue .v{color:var(--blue)}
+.kpi.k-amber .v{color:var(--warn)}
+.kpi.k-green{background:rgba(12,163,12,.06)} .kpi.k-blue{background:rgba(42,120,214,.06)}
+/* 綠勾清單 */
+ul.chk{margin:6px 0 0;padding-left:0;list-style:none}
+ul.chk li{position:relative;padding-left:28px;margin:9px 0;font-size:14px;color:var(--ink2);line-height:1.7}
+ul.chk li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;line-height:20px;
+  text-align:center;border-radius:50%;background:var(--good);color:#fff;font-size:12px;font-weight:700}
+ul.chk li b{color:var(--ink);font-weight:650}
+.pillbig{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 11px;border-radius:999px;margin:2px 4px 2px 0}
+.pb-red{background:rgba(208,59,59,.12);color:var(--crit)}
+.pb-blue{background:rgba(42,120,214,.12);color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap viz-root" data-palette="#2a78d6,#1baf7a,#eda100,#e34948">
+
+<header>
+  <div class="kick">大豐環保 × zero zero｜行銷部</div>
+  <h1>陌生開發 · 週報 Dashboard</h1>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-pane="tab-week"><span class="i">1</span>上週報告</button>
+  <button class="tab" role="tab" aria-selected="false" data-pane="tab-perf"><span class="i">2</span>成效追蹤</button>
+  <button class="tab" role="tab" aria-selected="false" data-pane="tab-cold"><span class="i">3</span>陌生開發規劃</button>
+  <button class="tab" role="tab" aria-selected="false" data-pane="tab-mkt"><span class="i">4</span>行銷公司名單</button>
+  <button class="tab" role="tab" aria-selected="false" data-pane="tab-cust"><span class="i">5</span>現有客戶分析</button>
+</nav>
+
+<div id="tab-week" class="tabpane active">
+<section>
+  <div class="eyebrow">上週報告</div>
+  <h2>陌生開發 · 週進度報告</h2>
+  <!-- ★每週更新 1：報告期間 -->
+  <p class="sub" style="margin-bottom:8px">報告期間：<b>2026/07/18 – 2026/07/24</b></p>
+
+  <!-- 本週重點摘要橫幅（達成率為 KPI 檔數字；寄送/回覆自動同步） -->
+  <div class="hero-band">
+    <div class="t">上 週 重 點</div>
+    <div class="row">
+      <div class="m">上半年業績達成率　<b>107%</b>　<span style="opacity:.8">超標</span></div>
+      <div class="m">上週寄出　<b><span id="h-sent">–</span></b> 封</div>
+      <div class="m">有興趣回覆　<b><span id="h-int">–</span></b> 家</div>
+    </div>
+  </div>
+
+  <!-- 數字由 Google 試算表自動同步，不需手填 -->
+  <div class="kpis">
+    <div class="kpi k-blue"><div class="v" id="s-week-sent">–</div><div class="l">上週寄出</div><div class="n">封</div></div>
+    <div class="kpi"><div class="v" id="s-week-open">–</div><div class="l">開信率</div><div class="n">參考值</div></div>
+    <div class="kpi k-blue"><div class="v" id="s-week-click">–</div><div class="l">點擊率</div><div class="n">主要指標</div></div>
+    <div class="kpi k-green"><div class="v" id="s-week-reply">–</div><div class="l">回覆率</div><div class="n">主要指標</div></div>
+  </div>
+  <p class="cap" id="s-status" style="margin-top:8px">資料同步中…</p>
+
+  <!-- ★每週更新 3：本期完成事項 -->
+  <div class="card acc-green" style="margin-top:14px">
+    <h3><span class="ic">✅</span>上次報告至今 · 已完成</h3>
+    <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)"><b>一、上次規劃的四個項目，皆已完成</b></p>
+    <ul class="chk">
+      <li><b>製作 EDM 簡圖</b>　採「單張主視覺＋文字內文」形式，避免整封圖片被封鎖或判為垃圾信</li>
+      <li><b>優化電郵模板內容</b>　依 6 大產業各撰寫一套，每套含兩版主旨可測試</li>
+      <li><b>進行第一波寄送</b>　目前以每工作日 30 封的節奏持續寄送</li>
+      <li><b>蒐集行銷活動公司名單</b>　完成 73 家，並另寫一套通路夥伴專用模板</li>
+    </ul>
+    <p style="margin:14px 0 8px;font-size:13.5px;color:var(--ink)"><b>二、原規劃外另完成的項目</b></p>
+    <ul class="chk">
+      <li><b>開發名單擴充：</b>透過證交所 ESG 平台取得 1,800 餘家上市櫃公司永續報告書專責窗口 email 與報告書網址；新增 1,744 家名單（已排除與既有 238 家重複者），並依 6 大產業完成分類。同時補齊原 238 家缺漏的窗口姓名、職稱與總機電話。</li>
+      <li><b>開發流程自動化：</b>自動寄送、開信與點擊追蹤（已完成部署驗證）、回信自動偵測與分類（有興趣者即時通知並產生回覆草稿）、未回覆者一個月後自動追蹤信、成效報表每晚自動更新並於每週日寄送摘要。</li>
+      <li><b>廣告投放協作：</b>檢視 SEO 同事的 Google 廣告企畫書 v3.2，提出書面建議調整說明；其中一項為廣告否定關鍵字將「家庭日」排除，而家庭日禮品為今年前兩大成交案來源，建議調整。</li>
+    </ul>
+  </div>
+
+  <div class="card acc-blue">
+    <h3><span class="ic">📊</span>數量統計</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>項目</th><th class="n">數量</th></tr>
+      <tr><td>開發名單總數</td><td class="n">1,982 家（原 238 ＋ 新增 1,744）</td></tr>
+      <tr><td>已取得永續／ESG 窗口 email</td><td class="n">1,800 餘家</td></tr>
+      <tr><td>EDM 模板</td><td class="n">7 套（6 產業＋1 通路夥伴）＋追蹤信 1 套</td></tr>
+      <tr><td>行銷活動公司名單</td><td class="n">73 家</td></tr>
+      <tr><td>目前寄送量能</td><td class="n">30 封／工作日</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ★每週更新 4：下階段預計執行 -->
+  <div class="card acc-amber">
+    <h3><span class="ic">🎯</span>下階段預計執行</h3>
+    <ul class="clean">
+      <li><b>啟動電話聯繫：</b>針對已寄出開發信的公司逐一致電追蹤，確認信件是否收到、了解需求並爭取會議機會。此為三階段推進的第二階段（一：投廣與 EDM；二：電話聯絡；三：實體拜訪）。聯絡電話已備妥，建議<b>優先聯繫有開信或點擊紀錄者</b>。</li>
+      <li>分批啟用新增名單，依產業節奏推進（名單預設暫停狀態，採控管式放量）。</li>
+      <li>累積成效數據，以點擊率與回覆率評估各產業文案效果，持續調整主旨與內容。</li>
+      <li>完成追蹤信內容與圖片素材。</li>
+      <li>與 SEO 同事對齊廣告調整方向，使廣告與陌生開發鎖定同一客群。</li>
+      <li>啟動行銷活動公司（73 家）的通路夥伴開發。</li>
+      <li><b>Apollo／LinkedIn 驗證：</b>先以免費額度將已建立的 14 位具名窗口寄出並追蹤成效，與一般名單回覆率對照後，再評估是否付費擴大（詳見下方收合區塊）。</li>
+    </ul>
+  </div>
+
+
+  <details>
+    <summary>🔎 Apollo × LinkedIn 陌生開發｜進度、費用與成效評估<span class="chev">›</span></summary>
+    <div class="dbody">
+      <p class="sub" style="margin:6px 0 14px;font-size:13.5px">證交所／MOPS 名單取得的多為<b>公司層級的永續共用信箱</b>；Apollo 可取得<b>具名的決策者與職稱</b>，用於 email 與 LinkedIn 雙管道接觸，作為大型目標客戶的精準補強。</p>
+
+      <p style="margin:0 0 6px;font-size:13.5px;color:var(--ink2)"><b>一、目前進度</b></p>
+      <div class="wide-scroll"><table>
+        <tr><th>項目</th><th class="n">數量</th><th>說明</th></tr>
+        <tr><td>具名窗口</td><td class="n">14 位</td><td>涵蓋 10 家公司</td></tr>
+        <tr><td>涵蓋公司</td><td class="n">10 家</td><td>華碩、統一超商、和泰汽車、葡萄王生技、威剛科技、貿聯、瑞儀光電、犀牛盾、台灣福斯汽車、台灣普利司通</td></tr>
+        <tr><td>已取得 email</td><td class="n">11 位</td><td>可直接寄送開發信</td></tr>
+        <tr><td>僅有 LinkedIn</td><td class="n">3 位</td><td>統一超商 ESG Manager、華碩 Sustainability Director、華碩 ESG Communication Specialist</td></tr>
+        <tr><td>取得 LinkedIn 連結</td><td class="n">14 位</td><td>全數具備，可作為第二管道</td></tr>
+        <tr><td>個人化開場句</td><td class="n">14 則</td><td>依各窗口職掌撰寫</td></tr>
+        <tr><td>目前狀態</td><td class="n">暫停</td><td><b>尚未寄送</b>，待決定是否納入本波</td></tr>
+      </table></div>
+      <p class="cap">窗口職稱多為關鍵決策者：Director of Sustainability、Sustainability／ESG Manager、Procurement Manager、Brand Marketing Manager 等。</p>
+
+      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>二、與現有名單的差異</b></p>
+      <div class="wide-scroll"><table>
+        <tr><th>比較</th><th>證交所／MOPS 名單</th><th>Apollo 名單</th></tr>
+        <tr><td>窗口類型</td><td>公司永續信箱（多為共用信箱）</td><td><b>具名個人 ＋ 職稱</b></td></tr>
+        <tr><td>觸及管道</td><td>Email</td><td>Email ＋ <b>LinkedIn</b></td></tr>
+        <tr><td>取得成本</td><td>免費（公開資料）</td><td>需付費（額度制）</td></tr>
+        <tr><td>規模</td><td>1,982 家</td><td>依購買額度而定</td></tr>
+        <tr><td>適用定位</td><td>廣度覆蓋、量大鋪陳</td><td>精準攻堅，適合大型目標客戶</td></tr>
+      </table></div>
+
+      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>三、費用評估（Apollo.io 2026 方案）</b></p>
+      <div class="wide-scroll"><table>
+        <tr><th>方案</th><th class="n">年繳（每人／月）</th><th class="n">月繳（每人／月）</th><th class="n">額度</th><th>適用</th></tr>
+        <tr><td>Free</td><td class="n">US$0</td><td class="n">US$0</td><td class="n">少量</td><td>試用、驗證可行性</td></tr>
+        <tr><td><b>Basic</b></td><td class="n">US$49</td><td class="n">US$59</td><td class="n">30,000／年</td><td><b>一人使用建議由此評估</b></td></tr>
+        <tr><td>Professional</td><td class="n">US$79</td><td class="n">US$99</td><td class="n">48,000／年</td><td>需大量匯出與進階自動化</td></tr>
+        <tr><td>Organization</td><td class="n">US$119</td><td class="n">US$149</td><td class="n">72,000／年</td><td>最少 3 人，暫不需要</td></tr>
+      </table></div>
+      <p class="cap">換算台幣（約 NT$32／US$）：Basic 年繳約 <b>NT$1,570／月、NT$18,800／年</b>；Professional 年繳約 <b>NT$2,530／月、NT$30,300／年</b>。匯出聯絡人會消耗額度，實際費用以官網報價為準。</p>
+
+      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>四、成效是否符合預期</b></p>
+      <div class="hl" style="margin:6px 0 12px">
+        <b>目前尚無法下結論。</b>這 14 位名單<b>尚未寄送</b>，沒有開信、點擊或回覆數據，因此無法判斷 Apollo 名單是否優於現有名單。建議先以免費額度完成一輪驗證，再決定是否付費。
+      </div>
+      <div class="wide-scroll"><table>
+        <tr><th>驗證指標</th><th>判斷門檻</th><th>說明</th></tr>
+        <tr><td>具名窗口回覆率</td><td>明顯高於 1–5%</td><td>與 MOPS 一般名單回覆率對照，這是最關鍵的判準</td></tr>
+        <tr><td>進入洽談數</td><td>14 位中至少 1–2 家</td><td>具名決策者理應比共用信箱更容易約到會議</td></tr>
+        <tr><td>單次洽談取得成本</td><td>訂閱費 ÷ 洽談數</td><td>與業務自行查找窗口的時間成本比較</td></tr>
+      </table></div>
+      <p style="margin:12px 0 6px;font-size:13.5px;color:var(--ink2)"><b>建議決策流程</b></p>
+      <ul class="clean">
+        <li><b>第一步：</b>先用免費額度把這 14 位寄出並開啟追蹤，累積開信／點擊／回覆數據。</li>
+        <li><b>第二步：</b>與 MOPS 一般名單的回覆率對照。<b>若明顯較高</b> → 值得付費擴大使用；<b>若差異不大</b> → 維持免費額度、僅用於補關鍵窗口，不需訂閱。</li>
+        <li><b>第三步：</b>如決定付費，先申請 Basic 年繳（約 NT$18,800／年）並設定使用量檢核點。</li>
+      </ul>
+
+      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>五、LinkedIn 開發作法</b></p>
+      <ul class="clean">
+        <li>3 位無 email 者，改以 LinkedIn 建立連結後再發送訊息；其餘 11 位可 email 與 LinkedIn 並行，提高觸及。</li>
+        <li>已備妥 LinkedIn 工具包（手動搜尋流程與訊息模板），可直接使用。</li>
+        <li><b>風險提醒：</b>LinkedIn 對自動化訊息管制嚴格，建議維持人工操作，避免帳號受限；此管道以「精準少量」為原則，不追求數量。</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="card acc-red">
+    <h3><span class="ic">🔥</span>上週「有興趣」回覆名單 <span style="font-weight:400;font-size:12px;color:var(--muted)">（自動同步）</span></h3>
+    <p style="margin:0;font-size:15px;color:var(--ink);line-height:1.9" id="s-interested">–</p>
+  </div>
+
+  <div class="card acc-gray">
+    <h3><span class="ic">📋</span>名單管線狀態 <span style="font-weight:400;font-size:12px;color:var(--muted)">（自動同步）</span></h3>
+    <div class="wide-scroll"><table>
+      <tr><th class="n">總名單</th><th class="n">待寄</th><th class="n">已寄出</th><th class="n">已回覆</th><th class="n">退訂</th></tr>
+      <tr><td class="n" id="p-total">–</td><td class="n" id="p-pending">–</td><td class="n" id="p-sent">–</td><td class="n" id="p-replied">–</td><td class="n" id="p-unsub">–</td></tr>
+    </table></div>
+  </div>
+
+  <details>
+    <summary>歷週回顧<span class="chev">›</span></summary>
+    <div class="dbody">
+      <p style="margin:6px 0;font-size:13.5px;color:var(--ink2)">每週報告後，把上一週的「已完成」摘要搬到這裡，保留推進軌跡。</p>
+    </div>
+  </details>
+</section>
+</div><!-- /tab-week -->
+
+<div id="tab-perf" class="tabpane">
+<section>
+  <div class="eyebrow">成效追蹤</div>
+  <h2>寄送成效 · 期間比較</h2>
+  <p class="sub" style="margin-bottom:14px">本頁為報告快照，數字統計至上方標示之基準日。</p>
+
+  <!-- 期間成效：自動同步 -->
+  <div class="card">
+    <h3>期間成效</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>期間</th><th class="n">寄出</th><th class="n">開信率</th><th class="n">點擊率</th><th class="n">回覆率</th></tr>
+      <tr><td>今日</td><td class="n" id="d-今日-sent">–</td><td class="n" id="d-今日-open">–</td><td class="n" id="d-今日-click">–</td><td class="n" id="d-今日-reply">–</td></tr>
+      <tr><td>昨日</td><td class="n" id="d-昨日-sent">–</td><td class="n" id="d-昨日-open">–</td><td class="n" id="d-昨日-click">–</td><td class="n" id="d-昨日-reply">–</td></tr>
+      <tr><td>上週</td><td class="n" id="d-上週-sent">–</td><td class="n" id="d-上週-open">–</td><td class="n" id="d-上週-click">–</td><td class="n" id="d-上週-reply">–</td></tr>
+      <tr><td>本週</td><td class="n" id="d-本週-sent">–</td><td class="n" id="d-本週-open">–</td><td class="n" id="d-本週-click">–</td><td class="n" id="d-本週-reply">–</td></tr>
+      <tr><td>本月</td><td class="n" id="d-本月-sent">–</td><td class="n" id="d-本月-open">–</td><td class="n" id="d-本月-click">–</td><td class="n" id="d-本月-reply">–</td></tr>
+      <tr><td>本季</td><td class="n" id="d-本季-sent">–</td><td class="n" id="d-本季-open">–</td><td class="n" id="d-本季-click">–</td><td class="n" id="d-本季-reply">–</td></tr>
+      <tr><td>今年</td><td class="n" id="d-今年-sent">–</td><td class="n" id="d-今年-open">–</td><td class="n" id="d-今年-click">–</td><td class="n" id="d-今年-reply">–</td></tr>
+      <tr style="background:#eef1ef"><td><b>累計</b></td><td class="n" id="d-累計-sent">–</td><td class="n" id="d-累計-open">–</td><td class="n" id="d-累計-click">–</td><td class="n" id="d-累計-reply">–</td></tr>
+    </table></div>
+  </div>
+
+  <!-- 每月成效：自動同步,依寄出月份分組,可收合 -->
+  <div class="card">
+    <h3>每月成效</h3>
+    <p class="sub" style="margin:0 0 8px;font-size:13.5px">依「寄出月份」分組,點月份可展開查看。最新月份預設展開。</p>
+    <div id="s-months"><p style="margin:0;font-size:13px;color:var(--muted)">資料同步中…</p></div>
+  </div>
+
+  <!-- 各產業表現：自動同步 -->
+  <div class="card">
+    <h3>各產業 EDM 表現</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>產業模板</th><th class="n">寄出</th><th class="n">開信率</th><th class="n">點擊率</th><th class="n">回覆率</th></tr>
+      <tbody id="s-templates"><tr><td colspan="5" style="color:var(--muted)">資料同步中…</td></tr></tbody>
+    </table></div>
+    <p class="cap">依點擊率與回覆率判斷哪一套文案有效，作為下期調整主旨與內容的依據。</p>
+  </div>
+
+  <div class="hl">
+    <b>數據判讀說明</b>
+    <ul class="clean" style="margin-top:8px">
+      <li><b>開信率僅供參考：</b>Gmail 圖片代理與 Apple 郵件隱私保護會使開信數虛增，不宜作為單一判準。</li>
+      <li><b>以點擊率與回覆率為主：</b>此兩項不受上述影響，最能反映名單品質與文案成效。</li>
+      <li><b>冷開發合理區間：</b>開信 30–50%、點擊 2–5%、回覆 1–5%；低於區間即需調整主旨或內容。</li>
+      <li><b>數據會延後累積：</b>當週寄出的信可能於次週才被開啟，近期期間的比率會再往上調整。</li>
+    </ul>
+  </div>
+
+</section>
+</div><!-- /tab-perf -->
+
+
+
+
+
+<div id="tab-cold" class="tabpane">
+<!-- PART B -->
+<section>
+  <div class="eyebrow">陌生開發規劃</div>
+  <h2>陌生開發：為 2027 業績布局,依法規驅動鎖定對象</h2>
+  <p class="sub" style="margin-bottom:6px">本次聚焦<b>純陌生開發</b>(不含既有客戶與轉介)。以兩大永續法規為指引鎖定對象，名單池已由 238 家擴大至 <b>1,982 家</b>（全體上市櫃），分<b>兩波對象、三階段執行</b>推進；第一波打法不變，擴大名單採控管式分批啟用。</p>
+
+  <div class="card">
+    <h3>鎖定對象：兩大法規驅動的 2027 需求</h3>
+    <p class="sub" style="margin:0 0 12px;font-size:13.5px">永續揭露與碳費於 2025–2027 逐步強制上路,受規範企業將面臨揭露與減碳壓力,進而產生循環服務需求 —— 這是陌生開發要提前布局的 2027 客群。</p>
+    <div class="wide-scroll"><table>
+      <tr><th>法規</th><th>對象</th><th>時程</th><th>對應波次</th></tr>
+      <tr><td rowspan="2"><b>接軌 IFRS<br>永續揭露準則</b></td><td>上市櫃 · 實收資本額 100 億以上</td><td>2026 起已強制(第一波)</td><td>第一波</td></tr>
+      <tr><td>上市櫃 · 實收資本額 50–未滿 100 億</td><td>下一階段適用</td><td>第二波(提前布局)</td></tr>
+      <tr><td><b>碳費徵收</b></td><td>電力、燃氣供應業及製造業 · 年排放 ≥ 2.5 萬公噸 CO₂e</td><td>已上路</td><td>第一波</td></tr>
+    </table></div>
+    <p class="cap">我們的切入：提供減碳數據(回收 vs 焚燒、低碳物流、再生料 vs 新料)＋循環服務模組,協助對象達標。加分訊號：設有 ESG／CSR 部門與預算、外商母公司訂有 RE100／SBTi 等全球永續政策。</p>
+  </div>
+
+  <div class="card">
+    <h3>另一主攻對象 · 行銷整合公司（掌握活動預算的通路夥伴）</h3>
+    <p class="sub" style="margin:0 0 12px;font-size:13.5px">許多企業的年度活動整包外發給行銷整合／公關公司,整筆預算落在他們手上;他們不願為 ESG 活動逐一尋找供應商 —— 這正是大豐一條龍服務的切入點。<b>此處指掌握企業活動整包預算的整合行銷公司(通路夥伴),非零星接案的設計／行銷散客。</b></p>
+    <ul class="clean">
+      <li><b>為什麼是主力：</b>企業年度活動與 ESG 專案常整包委外,預算集中在行銷整合公司;成為其循環服務後盾,等於一次承接多家終端客戶的需求。</li>
+      <li><b>我們的優勢(一條龍)：</b>現場活動 · 環保教育 · 回收箱規劃 · 清運服務 · 減碳數據,甚至 100% 再生料製作的循環禮贈品 —— 一站式解決,行銷公司接到 ESG 活動需求時可直接交給我們處理。</li>
+      <li><b>合作模式：</b>擔任行銷整合公司的指定循環服務供應商,隨其專案共同提案,或提供白牌(代工)整合方案。</li>
+      <li><b>破冰切入：</b>主打「省去逐一尋找供應商的麻煩」＋既有活動案例(家庭日／環境月／聯名回收)＋減碳數據。</li>
+      <li><b>找誰：</b>專案經理、業務／企劃窗口、活動統籌。</li>
+      <li><b>名單來源：</b>活動／公關／廣告代理商名錄、4A 及動腦得獎名單、既有合作的設計／行銷公司延伸。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>產品／採購驅動 · 循環產品需求（政策紅利切角）</h3>
+    <p class="sub" style="margin:0 0 12px;font-size:13.5px">2026/07 起環境部資源循環署推動「<b>循環產品標籤</b>」認證,大豐產品幾乎全數符合、已規劃申請 —— 代表政府正大力推動再生循環產品。此類對象以「產品／採購」為驅動,與法規揭露驅動的名單是不同的一群人。<b>關鍵字廣告投放由 SEO 同事負責。</b></p>
+    <ul class="clean">
+      <li><b>對象(全新、不重複)：</b>日用／美妝／清潔／家用品牌商(用再生料做自家產品或包裝) ＋ 綠色採購買家(政府／公部門／學校／有綠採政策的大型企業)。</li>
+      <li><b>對象(補強既有名單)：</b>包材／容器製造供應鏈(想拿標籤打進綠色採購) ＋ 零售通路自有品牌。</li>
+      <li><b>政策紅利：</b>循環產品標籤＋政府綠色採購常要求環保標章 —— 有標籤背書等於拿到採購門票;大豐可協助對象以符合標籤的再生產品達標。</li>
+      <li><b>我們的優勢：</b>從再生原料到 100% 再生成品一條龍,且產品幾乎全符合循環產品標籤,可直接供應或客製開發。</li>
+      <li><b>破冰切入：</b>以「循環產品標籤政策＋既有再生粒客戶案例(歐萊德、Unilever、寶成)」切入,主打省去對象自行找料、找認證的麻煩。</li>
+      <li><b>找誰：</b>採購、產品開發／研發、品牌行銷窗口(與法規面找永續長不同)。</li>
+      <li><b>名單來源：</b>綠色採購／環保標章得標名錄、日用／美妝／清潔產業公會、既有再生粒客戶延伸找同類品牌(look-alike)、SEO 關鍵字廣告進線名單。</li>
+    </ul>
+    <p class="cap">與第二波 toC 消費品牌部分重疊,但切角不同(再生料採購 vs 活動聯名),可並行不衝突。</p>
+  </div>
+
+  <details open>
+    <summary><span class="tier tier1">第一波 · 先鋒</span> 法規壓力已上路者（不限科技廠）<span class="chev">›</span></summary>
+    <div class="dbody">
+      <ul class="clean">
+        <li><b>對象：</b>上市櫃實收資本額 100 億以上(2026 已強制揭露) ＋ 碳費徵收對象(電力／燃氣／製造業,年排放 ≥ 2.5 萬公噸 CO₂e)。涵蓋高排放製造業,非僅限科技廠;既有科技廠成功經驗可複製至同性質製造業。</li>
+        <li><b>推的模組：</b><span class="mm mm3">③循環商品採購</span>(家庭日／環境月 ESG 禮品) ＋ <span class="mm mm4">④企業整合方案</span>(廠內回收箱／閉循環);員工端再帶 <span class="mm mm2">②教育</span>。</li>
+        <li><b>破冰四要素：</b>同業成功案例＋成品＋報價級距＋<b>減碳數據</b>,以具體效益切入,而非泛談永續。</li>
+        <li><b>找誰：</b>永續／ESG 部門、環安衛、人資／福委會、總務採購。</li>
+        <li><b>可參照的既有客戶：</b>台積電生態圈、京元、日月光、友達、美光、南茂、ASML、群聯。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tier tier2">第二波 · 擴散</span> 2027 提前布局 ＋ toC 消費品牌 <span class="chev">›</span></summary>
+    <div class="dbody">
+      <ul class="clean">
+        <li><b>對象一 · 上市櫃 50–未滿 100 億：</b>IFRS 永續揭露下一階段適用,提前建立關係與名單、卡位 2027。推 <span class="mm mm4">④企業整合方案</span> ＋ <span class="mm mm2">②教育</span>,協助其為永續報告書累積循環績效。</li>
+        <li><b>對象二 · toC 消費品牌／零售：</b>有 ESG／行銷永續預算者。推 <span class="mm mm1">①現場體驗活動</span>(通路回收市集／策展) ＋ <span class="mm mm3">③品牌聯名商品</span>,通路型再加 <span class="mm mm4">④回收箱／會員點數</span>。</li>
+        <li><b>破冰：</b>品牌端以潮環保市集聯名(Marie Claire／VOGUE／ELLE 案例)切入,把回收教育包成品牌活動＋可對外揭露的減碳成效。</li>
+        <li><b>找誰：</b>永續長辦公室、品牌行銷／公關、通路永續專案窗口。</li>
+        <li><b>可參照的既有客戶：</b>膳魔師 THERMOS、LUSH、MUJI、美體小舖、大兵市集。</li>
+      </ul>
+      <p class="cap">媒體以曝光／聯名合作為主,非本次陌生開發主攻對象。</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tier tier3">第三波 · 議題深耕</span> 醫療院所 ＋ 政府／博覽會 <span class="chev">›</span></summary>
+    <div class="dbody">
+      <ul class="clean">
+        <li><b>切入策略：</b>此類客群決策期較長、重視公共價值,採「議題與檔期導向」主動對接 —— 配合環境政策、公部門永續標案與大型展會檔期切入,與前兩波錯開節奏、穩健深耕。</li>
+        <li><b>可推模組：</b><span class="mm mm2">②環保知識教育</span>(講座／桌遊／DIY) ＋ <span class="mm mm1">①現場體驗</span>(策展／市集,如嘉義環保局減塑市集)。</li>
+        <li><b>已建立合作：</b>台北榮總、台東市政府(博覽會)、嘉義市環保局。</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>🔎 陌生名單哪裡來（8 條可執行來源）<span class="chev">›</span></summary>
+    <div class="dbody">
+      <ul class="clean">
+        <li><b>上市櫃名單(依實收資本額)：</b>公開資訊觀測站／證交所篩出 100 億以上、50–未滿 100 億兩級 → 對應 IFRS 兩階段。</li>
+        <li><b>碳費徵收對象：</b>環境部公告之排放大戶(電力／燃氣／製造業,年排放 ≥ 2.5 萬公噸 CO₂e)。</li>
+        <li><b>科學園區廠商名錄：</b>竹科／中科／南科管理局公開名冊 ＋ SEMI／TSIA 會員。</li>
+        <li><b>永續報告書窗口：</b>已揭露淨零／循環 KPI 的公司,找報告書掛名的 ESG 窗口。</li>
+        <li><b>外商在台名錄：</b>各國商會／外貿協會會員;反查母公司 RE100／SBTi 承諾清單對應台灣據點。</li>
+        <li><b>福委會／人資社群：</b>家庭日禮品為福委會決策,經營該社群可直接接觸買方。</li>
+        <li><b>品牌通路：</b>ESG 獎項入圍名單、百貨通路永續專案(遠百／新光三越／微風)。</li>
+        <li><b>社群需求回覆：</b>於 Threads／LinkedIn／FB 社團監看「循環產品、環保／ESG 活動、永續贈品」相關提問,主動留言自薦、導流洽詢(可搭配 AI 關鍵字監看輔助)。</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="card">
+    <h3>陌生開發節奏：三階段（2027 布局期）</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>階段</th><th>動作</th><th class="n">每月 KPI</th></tr>
+      <tr><td><b>第一階段</b></td><td>投放廣告 ＋ 發送 EDM</td><td class="n">EDM 50 封</td></tr>
+      <tr><td><b>第二階段</b></td><td>電話聯絡</td><td class="n">10 間</td></tr>
+      <tr><td><b>第三階段</b></td><td>實體拜訪</td><td class="n">自開發第 2 個月起 5 次／月</td></tr>
+    </table></div>
+    <p class="cap">本階段目標為「為 2027 業績鋪路、建立名單與觸及」,故暫不計成交轉化率;實體拜訪自開發第 2 個月起實施(5 次／月)。</p>
+    <div class="hl" style="margin-top:16px">
+      <b>策略主軸：</b>以「接軌 IFRS 永續揭露」與「碳費徵收」兩大法規為指引,鎖定 2027 將面臨揭露與減碳壓力的上市櫃企業與排放大戶,以減碳數據與循環服務模組提前切入;先透過廣告、EDM、電訪建立名單與關係,為明年業績打底。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>名單全貌：從 238 家擴大到 1,982 家</h3>
+    <p class="sub" style="margin:0 0 12px;font-size:13.5px">先前僅鎖定「資本額大、法規壓力急迫」的 238 家；後續透過證交所 ESG 平台與公開資訊觀測站，
+    已把<b>全體上市櫃公司</b>納入名單池，總數達 1,982 家。<b>第一波的鎖定對象與打法完全不變</b>，
+    新增的 1,744 家屬於擴大覆蓋面，依產業分批啟用。</p>
+    <div class="wide-scroll"><table>
+      <tr><th>名單分層</th><th class="n">家數</th><th>定位</th><th>目前狀態</th></tr>
+      <tr>
+        <td><b>第一波名單</b><br><span style="font-size:12px;color:var(--muted)">資本額 ≥100 億／金融保險 121 家；50–100 億 102 家；含上櫃</span></td>
+        <td class="n">238</td>
+        <td>法規壓力最急迫、揭露義務已上路，優先攻堅</td>
+        <td>已啟用寄送</td>
+      </tr>
+      <tr>
+        <td><b>擴大名單</b><br><span style="font-size:12px;color:var(--muted)">全體上市櫃其餘公司，已排除與上列重複者</span></td>
+        <td class="n">1,744</td>
+        <td>擴大覆蓋面，依產業與需求訊號分批投入</td>
+        <td><b>預設「暫停」</b>，控管式放量</td>
+      </tr>
+      <tr style="background:#eef1ef"><td><b>合計</b></td><td class="n"><b>1,982</b></td><td colspan="2">其中 1,800 餘家已取得永續／ESG 窗口 email</td></tr>
+    </table></div>
+
+    <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>擴大名單 1,744 家 · 產業分佈</b>（對應六套 EDM 文案）</p>
+    <div class="bars">
+      <div class="row"><div class="name">科技電子</div><div class="track"><div class="fill blue" style="width:100%">862</div></div></div>
+      <div class="row"><div class="name">傳產製造</div><div class="track"><div class="fill blue" style="width:36.1%">311</div></div></div>
+      <div class="row"><div class="name">消費零售</div><div class="track"><div class="fill blue" style="width:32.5%">280</div></div></div>
+      <div class="row"><div class="name">食品生技</div><div class="track"><div class="fill blue" style="width:21.8%">188</div></div></div>
+      <div class="row"><div class="name">營造航運</div><div class="track"><div class="fill blue" style="width:10.4%">90</div></div></div>
+      <div class="row"><div class="name">金融保險</div><div class="track"><div class="fill blue" style="width:1.5%">13</div></div></div>
+    </div>
+
+    <div class="hl" style="margin-top:16px">
+      <b>放量原則</b>
+      <ul class="clean" style="margin-top:8px">
+        <li><b>不改變第一波打法：</b>資本額大、碳費對象、法規壓力已上路者仍是優先攻堅對象，破冰四要素與推的模組都不變。</li>
+        <li><b>擴大名單採控管式啟用：</b>1,744 家狀態一律預設「暫停」，每次只把要打的一小批改為「待寄」，避免一次大量寄送影響寄件信譽。</li>
+        <li><b>優先順序：</b>先看是否命中開發訊號（需編永續報告書、碳費對象、有 ESG 部門、外商母公司政策），再依產業別依序推進。</li>
+        <li><b>已具備條件：</b>1,800 餘家已有永續／ESG 窗口 email 與總機電話，可同時支援 EDM 與電話聯繫兩個階段。</li>
+      </ul>
+    </div>
+
+    <p style="margin:14px 0 0;font-size:13.5px">名單明細一律以 Google 試算表為準，本頁不重複列出。<br>
+      <b style="color:var(--blue)">▸</b> <a href="https://docs.google.com/spreadsheets/d/10dIeCKC4i66RmqKzcDxBjqEIIL693ijzHFoRw2T6THI/edit?gid=857821657#gid=857821657" target="_blank" rel="noopener" style="color:var(--blue);font-weight:bold;text-decoration:none">開啟 Google 試算表 · outreach 名單</a></p>
+  </div>
+
+  <div class="card">
+    <h3>EDM 三層客製策略</h3>
+    <div class="mods">
+      <div class="mod m1" style="grid-column:1/-1"><div class="mh"><span class="mn" style="background:#898781">1</span>產業模板</div>
+        <div class="ms"><b>適用：全部公司(保底)</b><br>依 6 大產業群各寫一套文案,痛點用產業共通的。六套文案收納於下方按鈕(【】為合併欄位):</div><details style="margin:10px 0"><summary style="padding:10px 14px;background:var(--track);border-radius:10px;font-size:13px">📄 模板展開(六套產業文案)<span class="chev">›</span></summary><div style="padding:4px 2px 0"><details style="margin:10px 0">
+    <summary><span class="tier" style="background:#2a78d6">科技電子</span> EDM 模板文案 <span class="chev">›</span></summary>
+    <div class="dbody" style="font-size:13.5px;line-height:1.75">
+      <p style="margin:10px 0 4px"><b>主旨:</b>減碳 75% 的可能：以再生料取代塑膠新料,包含可揭露數據｜大豐環保</p>
+      <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+      <p style="margin:6px 0">【公司名】您好:<br>我們是大豐環保成立於 2001 年,秉持「零廢棄、全循環」理念,建立從<b>資源回收、廢棄物清運到再生循環產品</b>的一條龍體系;其中「<b>永續循環服務</b>」專為企業設計——把回收行動變成可寫進永續報告書的具體成果。</p>
+      <p style="margin:6px 0">我是大豐環保負責永續循環服務的專案主任 Kayla 林群雅，每年報告書最難補的是範疇三與廢棄物量化數據,福委會的家庭日、環境月活動又是另一條預算線——這兩件事其實可以一次完成。</p>
+      <p style="margin:6px 0">大豐環保把環保行動模組化,企業輕鬆選擇、快速啟動:</p>
+      <ul style="margin:6px 0 6px 20px;padding:0">
+        <li style="margin:4px 0"><b>回收行動設計</b>｜在廠內佈建回收箱,結合 zero zero 回收教育,並以數位串聯精準記錄數據</li>
+        <li style="margin:4px 0"><b>再生產品共創</b>｜把回收資源轉化為 100% 再生料(PP/PET/HDPE)的員工禮品,以再生料取代新料減碳達 75%</li>
+      </ul>
+      <p style="margin:6px 0">回收成果與活動參與,同步變成報告書素材。</p>
+      <p style="margin:6px 0">我們已與多家半導體與科技廠合作再生循環禮品與環保月活動, 舉例：台積電、美光、日月光等; 並與像是無印良品、膳魔師等品牌進行舊換新的回收循環合作, 更多合作品牌可見線上型錄。</p>
+      <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+      <p style="margin:6px 0">若方便,想跟您約 30 分鐘線上說明,並提供同業案例與客製需求規畫建議。<br>大豐環保 × zero zero 敬上</p>
+      <p style="margin:10px 0 0;padding:8px 12px;background:var(--track);border-radius:8px;font-size:12px;color:var(--ink2)">
+        <b>半客製插槽:</b>【公司名】自動帶入;開頭第二句可依 MOPS 欄位替換 →
+        有第三方確信者:「注意到貴司報告書已由【確信機構】完成確信,循環面向的量化數據將是下一步亮點」;
+        無確信者:「許多與貴司同規模的企業,正從低門檻的循環行動開始累積報告書素材」。
+      </p>
+    </div>
+  </details><details style="margin:10px 0">
+    <summary><span class="tier" style="background:#8b5cf6">金融保險</span> EDM 模板文案 <span class="chev">›</span></summary>
+    <div class="dbody" style="font-size:13.5px;line-height:1.75">
+      <p style="margin:10px 0 4px"><b>主旨:</b>環保活動讓永續看得見——金融業的據點就是舞台｜大豐環保</p>
+      <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+      <p style="margin:6px 0">【公司名】您好:<br>我們是大豐環保成立於 2001 年,秉持「零廢棄、全循環」理念,建立從<b>資源回收、廢棄物清運到再生循環產品</b>的一條龍體系;其中「<b>永續循環服務</b>」專為企業設計——把回收行動變成可寫進永續報告書的具體成果。</p>
+      <p style="margin:6px 0">我是大豐環保負責永續循環服務的專案主任 Kayla 林群雅，金融業沒有工廠與製程,報告書要說出「有感」的環境行動並不容易——但遍布全台的分行據點與龐大的員工、客戶群,反而是您最大的舞台。</p>
+      <p style="margin:6px 0">大豐環保把環保行動模組化,企業輕鬆選擇、快速啟動:</p>
+      <ul style="margin:6px 0 6px 20px;padding:0">
+        <li style="margin:4px 0"><b>循環教育策展</b>｜以市集、DIY 手作坊與環保講座打造 ESG 互動現場</li>
+        <li style="margin:4px 0"><b>回收行動設計</b>｜讓分行成為回收據點,結合 zero zero 回收教育,並以數位串聯精準記錄數據</li>
+        <li style="margin:4px 0"><b>再生產品共創</b>｜提供 100% 再生料的客戶好禮與股東會紀念品(FSC/PEFC 認證紙品、再生 PET 織品)</li>
+      </ul>
+      <p style="margin:6px 0">每項都附回收與減碳成效,可直接寫進報告書。</p>
+      <p style="margin:6px 0">我們已與金融機構合作據點回收與環保行動, 舉例：中國信託「傘傘發光」回收寶特瓶製作循環愛心傘專案; 並與像是無印良品、膳魔師等品牌進行舊換新的回收循環合作, 更多合作品牌可見線上型錄。</p>
+      <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+      <p style="margin:6px 0">若方便,想跟您約 30 分鐘線上說明,並提供同業案例與客製需求規畫建議。<br>大豐環保 × zero zero 敬上</p>
+      <p style="margin:10px 0 0;padding:8px 12px;background:var(--track);border-radius:8px;font-size:12px;color:var(--ink2)">
+        <b>半客製插槽:</b>【公司名】自動帶入;開頭第二句可依 MOPS 欄位替換 →
+        有第三方確信者:「注意到貴司報告書已由【確信機構】完成確信,循環面向的量化數據將是下一步亮點」;
+        無確信者:「許多與貴司同規模的企業,正從低門檻的循環行動開始累積報告書素材」。
+      </p>
+    </div>
+  </details><details style="margin:10px 0">
+    <summary><span class="tier" style="background:#b45309">傳產製造</span> EDM 模板文案 <span class="chev">›</span></summary>
+    <div class="dbody" style="font-size:13.5px;line-height:1.75">
+      <p style="margin:10px 0 4px"><b>主旨:</b>碳費上路:以再生料取代新料,減碳 75% 直接入帳｜大豐環保</p>
+      <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+      <p style="margin:6px 0">【公司名】您好:<br>我們是大豐環保成立於 2001 年,秉持「零廢棄、全循環」理念,建立從<b>資源回收、廢棄物清運到再生循環產品</b>的一條龍體系;其中「<b>永續循環服務</b>」專為企業設計——把回收行動變成可寫進永續報告書的具體成果。</p>
+      <p style="margin:6px 0">我是大豐環保負責永續循環服務的專案主任 Kayla 林群雅，碳費與 CBAM 之後,廢棄物已不只是處理成本——「回收 vs 焚化」的減碳差額、以再生料取代新料減碳 75% 的效益,都是能直接放進報告書的績效。</p>
+      <p style="margin:6px 0">大豐環保提供製造業全材質循環解方:</p>
+      <ul style="margin:6px 0 6px 20px;padding:0">
+        <li style="margin:4px 0"><b>廠內分類回收規劃</b>｜依廢棄物類型設計分類與回收動線</li>
+        <li style="margin:4px 0"><b>低碳物流清運</b>｜回收清運一條龍,附清運證明</li>
+        <li style="margin:4px 0"><b>100% 再生料供應</b>｜再生塑膠棧板、再生垃圾袋、再生 HDPE 瓶器等(PP/PET/HDPE)</li>
+      </ul>
+      <p style="margin:6px 0">每個環節提供可稽核的減碳數據——讓廢棄資源重獲新生,也讓貴司在碳費時代多一項競爭力。</p>
+      <p style="margin:6px 0">我們長期供應多家上市製造與品牌企業再生塑料, 並與台積電、美光、日月光等科技廠合作廠內回收與環保月活動; 消費端則有無印良品、膳魔師等品牌的舊換新回收循環合作, 更多合作品牌可見線上型錄。</p>
+      <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+      <p style="margin:6px 0">若方便,想跟您約 30 分鐘線上說明,並針對貴司的廢棄物類型提供同業案例與客製需求規畫建議。<br>大豐環保 × zero zero 敬上</p>
+      <p style="margin:10px 0 0;padding:8px 12px;background:var(--track);border-radius:8px;font-size:12px;color:var(--ink2)">
+        <b>半客製插槽:</b>【公司名】自動帶入;開頭第二句可依 MOPS 欄位替換 →
+        有第三方確信者:「注意到貴司報告書已由【確信機構】完成確信,循環面向的量化數據將是下一步亮點」;
+        無確信者:「許多與貴司同規模的企業,正從低門檻的循環行動開始累積報告書素材」。
+      </p>
+    </div>
+  </details><details style="margin:10px 0">
+    <summary><span class="tier" style="background:#0ca30c">食品生技</span> EDM 模板文案 <span class="chev">›</span></summary>
+    <div class="dbody" style="font-size:13.5px;line-height:1.75">
+      <p style="margin:10px 0 4px"><b>主旨:</b>包材減碳 75% 的做法:100% 再生料+回收體系一次到位｜大豐環保</p>
+      <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+      <p style="margin:6px 0">【公司名】您好:<br>我們是大豐環保成立於 2001 年,秉持「零廢棄、全循環」理念,建立從<b>資源回收、廢棄物清運到再生循環產品</b>的一條龍體系;其中「<b>永續循環服務</b>」專為企業設計——把回收行動變成可寫進永續報告書的具體成果。</p>
+      <p style="margin:6px 0">我是大豐環保負責永續循環服務的專案主任 Kayla 林群雅，食品與生技產業的永續焦點繞不開包材:塑膠使用量、回收率、再生料比例——既是揭露壓力,也是消費者最有感的溝通題材。</p>
+      <p style="margin:6px 0">大豐環保提供包材循環整體方案:</p>
+      <ul style="margin:6px 0 6px 20px;padding:0">
+        <li style="margin:4px 0"><b>回收行動設計</b>｜建置通路與廠區回收體系,結合 zero zero 回收教育,並以數位串聯精準記錄數據</li>
+        <li style="margin:4px 0"><b>再生產品共創</b>｜將回收資源轉化為 100% 再生料(PP/PET/HDPE)的容器與包材,支援 ODM 客製與打樣,以再生料取代新料減碳達 75%</li>
+      </ul>
+      <p style="margin:6px 0">回收成果與包材數據,同步變成報告書素材。</p>
+      <p style="margin:6px 0">我們已與膳魔師完成瓶器舊換新的回收循環合作, 也與無印良品進行門市回收合作; 多家美妝與日用品牌亦採用我們的再生塑料於自家產品與包材, 更多合作品牌可見線上型錄。</p>
+      <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+      <p style="margin:6px 0">若方便,想跟您約 30 分鐘線上說明,並帶著同類型案例與樣品提供客製需求規畫建議。<br>大豐環保 × zero zero 敬上</p>
+      <p style="margin:10px 0 0;padding:8px 12px;background:var(--track);border-radius:8px;font-size:12px;color:var(--ink2)">
+        <b>半客製插槽:</b>【公司名】自動帶入;開頭第二句可依 MOPS 欄位替換 →
+        有第三方確信者:「注意到貴司報告書已由【確信機構】完成確信,循環面向的量化數據將是下一步亮點」;
+        無確信者:「許多與貴司同規模的企業,正從低門檻的循環行動開始累積報告書素材」。
+      </p>
+    </div>
+  </details><details style="margin:10px 0">
+    <summary><span class="tier" style="background:#64748b">營造航運</span> EDM 模板文案 <span class="chev">›</span></summary>
+    <div class="dbody" style="font-size:13.5px;line-height:1.75">
+      <p style="margin:10px 0 4px"><b>主旨:</b>永續報告書的第一步,可以從員工開始｜大豐環保</p>
+      <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+      <p style="margin:6px 0">【公司名】您好:<br>我們是大豐環保成立於 2001 年,秉持「零廢棄、全循環」理念,建立從<b>資源回收、廢棄物清運到再生循環產品</b>的一條龍體系;其中「<b>永續循環服務</b>」專為企業設計——把回收行動變成可寫進永續報告書的具體成果。</p>
+      <p style="margin:6px 0">我是大豐環保負責永續循環服務的專案主任 Kayla 林群雅，對營造與航運業而言,永續多聚焦在工安與能耗;但報告書的環境與社會面,還需要「員工參與」和「循環行動」的素材——這正是最容易起步、也最快看到成果的一塊。</p>
+      <p style="margin:6px 0">大豐環保把環保行動模組化,最容易起步的組合:</p>
+      <ul style="margin:6px 0 6px 20px;padding:0">
+        <li style="margin:4px 0"><b>循環教育策展</b>｜環保講座、DIY 手作坊與桌遊教育</li>
+        <li style="margin:4px 0"><b>回收行動設計</b>｜在辦公區與工地佈建回收箱,數位串聯記錄數據</li>
+        <li style="margin:4px 0"><b>再生產品共創</b>｜100% 再生料(PP/PET/HDPE)的年節與活動禮品(再生文具、再生紡織、再生餐具),以再生料取代新料減碳達 75%</li>
+      </ul>
+      <p style="margin:6px 0">每項都附成果數據,隔年報告書即可引用。</p>
+      <p style="margin:6px 0">我們已與友達光電合作「科普環保列車」環保教育活動, 多家上市企業也以多種模組活動作為循環行動起點; 並與像是無印良品、膳魔師等品牌進行舊換新的回收循環合作, 更多合作品牌可見線上型錄。</p>
+      <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+      <p style="margin:6px 0">若方便,想跟您約 30 分鐘線上說明,並提供同業案例與客製需求規畫建議。<br>大豐環保 × zero zero 敬上</p>
+      <p style="margin:10px 0 0;padding:8px 12px;background:var(--track);border-radius:8px;font-size:12px;color:var(--ink2)">
+        <b>半客製插槽:</b>【公司名】自動帶入;開頭第二句可依 MOPS 欄位替換 →
+        有第三方確信者:「注意到貴司報告書已由【確信機構】完成確信,循環面向的量化數據將是下一步亮點」;
+        無確信者:「許多與貴司同規模的企業,正從低門檻的循環行動開始累積報告書素材」。
+      </p>
+    </div>
+  </details><details style="margin:10px 0">
+    <summary><span class="tier" style="background:#d03b3b">消費零售</span> EDM 模板文案 <span class="chev">›</span></summary>
+    <div class="dbody" style="font-size:13.5px;line-height:1.75">
+      <p style="margin:10px 0 4px"><b>主旨:</b>循環行銷:讓永續被看見、被參與、被記得｜大豐環保</p>
+      <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+      <p style="margin:6px 0">【公司名】您好:<br>我們是大豐環保成立於 2001 年,秉持「零廢棄、全循環」理念,建立從<b>資源回收、廢棄物清運到再生循環產品</b>的一條龍體系;其中「<b>永續循環服務</b>」專為企業設計——把回收行動變成可寫進永續報告書的具體成果。</p>
+      <p style="margin:6px 0">我是大豐環保負責永續循環服務的專案主任 Kayla 林群雅，消費品牌做永續,最怕做了沒人知道——回收若只是後場作業,就浪費了它作為品牌溝通題材的價值。</p>
+      <p style="margin:6px 0">大豐環保 × zero zero 提供品牌循環行銷方案:</p>
+      <ul style="margin:6px 0 6px 20px;padding:0">
+        <li style="margin:4px 0"><b>循環教育策展</b>｜以市集、展覽與 DIY 手作坊打造消費者互動現場</li>
+        <li style="margin:4px 0"><b>回收行動設計</b>｜佈建品牌專屬回收箱,數位串聯精準記錄會員數據</li>
+        <li style="margin:4px 0"><b>再生產品共創</b>｜開發有故事的聯名再生商品(支援印刷、熱轉印、刺繡客製),以再生料取代新料減碳達 75%</li>
+      </ul>
+      <p style="margin:6px 0">回收量與減碳數據同步產出,行銷與 ESG 一次滿足。</p>
+      <p style="margin:6px 0">我們已與多家零售通路品牌合作門市回收與循環活動, 舉例：無印良品、IKEA、屈臣氏、膳魔師; 也曾與時尚媒體VOGUE、百貨通路操作回收市集與聯名活動, 更多合作品牌可見線上型錄。</p>
+      <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+      <p style="margin:6px 0">若方便,想跟您約 30 分鐘線上說明,並提供適合貴品牌的玩法與客製需求規畫建議。<br>大豐環保 × zero zero 敬上</p>
+      <p style="margin:10px 0 0;padding:8px 12px;background:var(--track);border-radius:8px;font-size:12px;color:var(--ink2)">
+        <b>半客製插槽:</b>【公司名】自動帶入;開頭第二句可依 MOPS 欄位替換 →
+        有第三方確信者:「注意到貴司報告書已由【確信機構】完成確信,循環面向的量化數據將是下一步亮點」;
+        無確信者:「許多與貴司同規模的企業,正從低門檻的循環行動開始累積報告書素材」。
+      </p>
+    </div>
+  </details></div>
+  </details></div>
+      <div class="mod m2"><div class="mh"><span class="mn" style="background:#2a78d6">2</span>半客製</div>
+        <div class="ms"><b>適用:全部公司(疊加在模板上)</b><br>用 MOPS 申報欄位(遵循準則/確信機構/確信類型)自動帶 2–3 句「寫給他家」的開頭。零額外調研。</div></div>
+      <div class="mod m3"><div class="mh"><span class="mn" style="background:#eda100">3</span>全客製</div>
+        <div class="ms"><b>適用:A 級目標 15–20 家</b><br>下載該公司永續報告書,抽出循環/廢棄物/範疇三段落,逐家分析缺口 → 產出專屬開頭段與切入模組。</div></div>
+      <div class="mod m4"><div class="mh"><span class="mn" style="background:#1baf7a">✓</span>執行順序</div>
+        <div class="ms">①寫 6 套模板 → ②合併 MOPS 欄位成半客製 → ③圈選全客製名單(下表下拉選單)→ 批次跑報告書分析。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>產業群 × 共同痛點 × 大豐切角</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>產業群</th><th>共同痛點</th><th>我們的切角</th><th>模組</th><th>可引用案例</th></tr>
+      <tr><td><b style="color:#2a78d6">科技電子</b></td><td>範疇三數據難算、廠內廢棄物種類雜、ESG 活動要交差</td><td>回收減碳數據＋廠內回收箱＋家庭日/環境月禮品</td><td>③＋④</td><td>美光、日月光、京元、群聯</td></tr>
+      <tr><td><b style="color:#8b5cf6">金融保險</b></td><td>無實體廢棄物,缺「看得見」的永續行動</td><td>分行回收活動、員工環教、ESG 禮品</td><td>①＋②＋③</td><td>網銀國際(利害關係人)</td></tr>
+      <tr><td><b style="color:#b45309">傳產製造</b></td><td>碳費壓力大、製程廢料處理成本高</td><td>減碳數據(回收vs焚燒)＋再生料替代</td><td>④＋③</td><td>寶成、巴斯夫(再生粒)</td></tr>
+      <tr><td><b style="color:#0ca30c">食品生技</b></td><td>包材是揭露罩門、消費者端形象</td><td>包材回收體系＋再生包材/容器</td><td>④＋③</td><td>膳魔師、歐萊德(瓶器)</td></tr>
+      <tr><td><b style="color:#64748b">營造航運</b></td><td>報告書多在拚及格、永續資源少</td><td>低門檻起步:員工教育＋禮品</td><td>②＋③</td><td>THERMOS 禮品案例</td></tr>
+      <tr><td><b style="color:#d03b3b">消費其他</b></td><td>要對消費者說永續故事</td><td>通路回收活動＋聯名商品</td><td>①＋③</td><td>ELLE×遠百、Marie Claire 市集</td></tr>
+    </table></div>
+    <p class="cap">模組:①現場體驗 ②環保教育 ③循環商品 ④企業整合。此表同時是 6 套模板文案的 brief。</p>
+  </div>
+
+</section>
+</div><!-- /tab-cold -->
+
+
+
+<div id="tab-mkt" class="tabpane">
+<section>
+  <div class="eyebrow">陌生開發名單（行銷公司）</div>
+  <h2>行銷/活動/公關/會展公司 · 通路夥伴開發</h2>
+  <p class="sub" style="margin-bottom:14px">與上市櫃名單性質不同:這批是<b>通路夥伴</b>——企業把年度活動整包給他們,預算在他們手上。訴求不是「賣服務」而是「<b>成為他們的循環服務後盾</b>」:接到 ESG 活動需求時,大豐一條龍幫他們交付(可白牌/共同提案)。</p>
+
+  <div class="card">
+    <h3>開發要點</h3>
+    <ul class="clean">
+      <li><b>合作模式:</b>指定循環服務供應商 / 隨案共同提案 / 白牌交付——現場活動、環保教育、回收箱、清運、減碳數據、100% 再生禮贈品一站供應。</li>
+      <li><b>優先順序:</b>①有永續實績者(頤德、歐立利、布爾喬亞、笨道)②暖名單(已有窗口,直接約)③本土大型(決策快)④外商集團(流程長,放後面)。</li>
+      <li><b>利益衝突檢查:</b>接觸前確認該代理商是否已與其他循環業者(配客嘉等)綁定合作。</li>
+      <li><b>窗口現實:</b>此清單多數僅能先取得官網/代表號,實際窗口(專案總監/業務總監)需電話或 LinkedIn 補齊——與上市櫃的申報窗口不同,屬正常。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>行銷公司專用 EDM 模板(第 7 套)</h3>
+    <details style="margin:10px 0">
+      <summary style="padding:10px 14px;background:var(--track);border-radius:10px;font-size:13px">📄 模板展開(通路夥伴版)<span class="chev">›</span></summary>
+      <div class="dbody" style="font-size:13.5px;line-height:1.75">
+        <p style="margin:10px 0 4px"><b>主旨 A:</b>接到品牌的 ESG 活動需求時,把循環的部分交給我們｜大豐環保<br>
+        <b>主旨 B:</b>貴公司提案裡的永續環節,大豐環保一條龍支援(可白牌)</p>
+        <p style="margin:10px 0 4px;color:var(--muted);font-size:12px">—— 內文 ——</p>
+        <p style="margin:6px 0">【公司名】您好:<br>越來越多品牌客戶在年度活動裡要求加入 ESG 元素——回收互動、減碳數據、永續禮贈——要為單一專案逐一找供應商,費時又難整合。</p>
+        <p style="margin:6px 0">大豐環保深耕回收 30 年,把環保行動模組化:現場循環策展與 DIY 工作坊、環保知識教育、品牌回收箱與清運、可稽核的減碳數據,到 100% 再生料禮贈品(減碳 75%,支援客製)——貴公司接到 ESG 需求時,我們可以是背後的一站式交付夥伴,支援共同提案或白牌合作。</p>
+        <p style="margin:6px 0">我們已與 THERMOS 膳魔師完成瓶器回收循環合作,並與多家品牌、媒體及百貨通路執行回收市集與聯名活動;完整品項見線上型錄。</p>
+        <p style="margin:8px 0;font-size:12.5px">📎 <a href="https://online.fliphtml5.com/dafon/eobr/#p=1" target="_blank" rel="noopener"><b>線上產品型錄</b></a> ｜ <a href="https://www.df-recycle.com/continuous-service" target="_blank" rel="noopener">永續循環服務</a> ｜ <a href="https://www.df-recycle.com/recycled-products" target="_blank" rel="noopener">再生循環產品</a></p>
+        <p style="margin:6px 0">若近期正好有帶 ESG 需求的案子,歡迎回信或來電,30 分鐘讓您多一個可靠的循環後盾。<br>大豐環保 × zero zero 敬上</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" id="mkt-stats-card">
+    <h3>EDM 層級統計 <span style="font-weight:400;font-size:12px;color:var(--muted)">(選擇存在你的瀏覽器)</span></h3>
+    <div id="mkt-stats" style="font-size:14px"></div>
+  </div>
+
+  <div class="card">
+    <h3>名單(73 家)</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>分類</th><th>公司</th><th>類型</th><th>規模/實績訊號</th><th>永續訊號</th><th>暖冷</th><th>來源</th><th>EDM 層級</th></tr>
+      <tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>奧美廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">WPP 集團・4A 會員</td><td style="font-size:12px"><span style="color:#0ca30c">集團有全球永續承諾</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="奧美廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>台灣電通</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">電通集團・TAAA 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">TAAA 名冊</td><td><select class="mkt-sel" data-code="台灣電通" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>貝立德</b></td><td style="font-size:12px">媒體/廣告</td><td style="font-size:12px">電通集團・TAAA 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">TAAA 名冊</td><td><select class="mkt-sel" data-code="貝立德" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>安索帕</b></td><td style="font-size:12px">數位廣告</td><td style="font-size:12px">電通集團・4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="安索帕" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>偉門智威(台灣智威)</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">WPP 集團・4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="偉門智威(台灣智威)" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>邁肯行銷傳播</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">IPG 集團・4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="邁肯行銷傳播" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>聯廣傳媒(格威傳媒)</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">本土最大集團之一・上市(格威)</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="聯廣傳媒(格威傳媒)" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>聯旭國際</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">ADK 系・4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="聯旭國際" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>博上廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A/TAAA 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="博上廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>我是大衛廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A 會員・本土獨立指標</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="我是大衛廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>米蘭營銷策劃</b></td><td style="font-size:12px">數位整合</td><td style="font-size:12px">4A 會員・本土數位龍頭</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="米蘭營銷策劃" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>橘子磨坊數位創意</b></td><td style="font-size:12px">數位整合</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="橘子磨坊數位創意" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>異言堂廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="異言堂廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>創略廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="創略廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>麵團創意</b></td><td style="font-size:12px">創意代理</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="麵團創意" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>夢之怪物</b></td><td style="font-size:12px">創意代理</td><td style="font-size:12px">4A 會員・本土創意獎常客</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="夢之怪物" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>雪芃設計顧問</b></td><td style="font-size:12px">創意/設計</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="雪芃設計顧問" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>喬商廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="喬商廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>偉太廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="偉太廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>黃禾國際廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">TAAA 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">TAAA 名冊</td><td><select class="mkt-sel" data-code="黃禾國際廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>清華廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">TAAA 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">TAAA 名冊</td><td><select class="mkt-sel" data-code="清華廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#2a78d6;font-size:11.5px">廣告代理</b></td><td><b>金獅子廣告</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="金獅子廣告" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>精英公關集團</b></td><td style="font-size:12px">公關集團</td><td style="font-size:12px">台灣最大公關集團・12 家子公司約 200 人</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">集團官網</td><td><select class="mkt-sel" data-code="精英公關集團" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>楷模公關</b></td><td style="font-size:12px">公關</td><td style="font-size:12px">精英集團旗下・1989 成立</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">集團官網</td><td><select class="mkt-sel" data-code="楷模公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>經典公關</b></td><td style="font-size:12px">公關</td><td style="font-size:12px">精英集團旗下</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">集團官網</td><td><select class="mkt-sel" data-code="經典公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>戰國策傳播集團</b></td><td style="font-size:12px">公關集團</td><td style="font-size:12px">曾五連霸台灣第一大公關</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="戰國策傳播集團" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>布爾喬亞公關</b></td><td style="font-size:12px">公關顧問</td><td style="font-size:12px">科技/企業公關指標</td><td style="font-size:12px"><span style="color:#0ca30c">有植樹與永續公關專案實績</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">搜尋查證</td><td><select class="mkt-sel" data-code="布爾喬亞公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>頤德國際</b></td><td style="font-size:12px">永續顧問/公關</td><td style="font-size:12px">CSRone 永續智庫營運者</td><td style="font-size:12px"><span style="color:#0ca30c">全台第一家取得 ISO 20121 的公關公司</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">CSRone/搜尋查證</td><td><select class="mkt-sel" data-code="頤德國際" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>優識國際公關</b></td><td style="font-size:12px">公關</td><td style="font-size:12px">安益集團旗下</td><td style="font-size:12px"><span style="color:#0ca30c">集團深耕會展永續</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">安益官網</td><td><select class="mkt-sel" data-code="優識國際公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>先勢公關(先勢博報堂)</b></td><td style="font-size:12px">公關集團</td><td style="font-size:12px">博報堂系・4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">4A 名錄</td><td><select class="mkt-sel" data-code="先勢公關(先勢博報堂)" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>二十一世紀公關</b></td><td style="font-size:12px">公關</td><td style="font-size:12px">老牌企業公關</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="二十一世紀公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#8b5cf6;font-size:11.5px">公關</b></td><td><b>仲誼公關</b></td><td style="font-size:12px">公關</td><td style="font-size:12px">時尚精品公關指標</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="仲誼公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>安益國際展覽</b></td><td style="font-size:12px">會展集團</td><td style="font-size:12px">1982 成立・高雄展覽館/桃園會展中心營運</td><td style="font-size:12px"><span style="color:#0ca30c">會展永續 Live Communication</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="安益國際展覽" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>茵康國際會議顧問</b></td><td style="font-size:12px">會議顧問(PCO)</td><td style="font-size:12px">安益集團旗下</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">安益官網</td><td><select class="mkt-sel" data-code="茵康國際會議顧問" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>揆眾威典展覽(KJE)</b></td><td style="font-size:12px">展覽主辦</td><td style="font-size:12px">大型消費展主辦</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="揆眾威典展覽(KJE)" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>歐立利國際展覽設計</b></td><td style="font-size:12px">展覽設計集團</td><td style="font-size:12px">展覽設計/商業空間指標</td><td style="font-size:12px"><span style="color:#0ca30c">取得 ISO 20121 永續活動認證</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="歐立利國際展覽設計" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>展昭國際企業</b></td><td style="font-size:12px">展覽主辦</td><td style="font-size:12px">大型 B2B 專業展主辦</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="展昭國際企業" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>好心地文創</b></td><td style="font-size:12px">市集策展</td><td style="font-size:12px">全台假日市集/品牌市集策展</td><td style="font-size:12px"><span style="color:#0ca30c">森林系/永續調性市集</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="好心地文創" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>環球創意 U-Design</b></td><td style="font-size:12px">活動公關</td><td style="font-size:12px">3,000+ 場大型活動實績</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="環球創意 U-Design" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>傑欣公關創意</b></td><td style="font-size:12px">活動整合</td><td style="font-size:12px">企業活動一條龍(尾牙/家庭日/發表會)</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="傑欣公關創意" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>陸卡崴</b></td><td style="font-size:12px">大型活動公關</td><td style="font-size:12px">千場活動實績</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="陸卡崴" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>WowIDEA 創點</b></td><td style="font-size:12px">活動公司</td><td style="font-size:12px">千人大型活動/表揚大會</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="WowIDEA 創點" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>iDASH 特許公關</b></td><td style="font-size:12px">活動公關</td><td style="font-size:12px">企業家庭日/集團活動</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="iDASH 特許公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>馬戲團公關</b></td><td style="font-size:12px">活動公關</td><td style="font-size:12px">500+ 企業客戶・尾牙/家庭日</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="馬戲團公關" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>聚號胡迪</b></td><td style="font-size:12px">活動整合</td><td style="font-size:12px">品牌活動/開幕/家庭日</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="聚號胡迪" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#0ca30c;font-size:11.5px">活動會展</b></td><td><b>魔力宏娛樂</b></td><td style="font-size:12px">活動企劃</td><td style="font-size:12px">企業活動承辦</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">公司官網</td><td><select class="mkt-sel" data-code="魔力宏娛樂" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>凱絡媒體</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">電通系・台灣前段班</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="凱絡媒體" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>傳立媒體</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">WPP/GroupM 系</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="傳立媒體" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>星傳媒體</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">陽獅集團系</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="星傳媒體" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>實力媒體</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">陽獅集團系</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="實力媒體" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>媒體庫</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">WPP/GroupM 系</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="媒體庫" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>浩騰媒體</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">OMG 宏盟系</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="浩騰媒體" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#eda100;font-size:11.5px">媒體代理</b></td><td><b>宏將傳媒</b></td><td style="font-size:12px">媒體代理</td><td style="font-size:12px">本土上市媒體代理集團</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-low">冷</span></td><td style="font-size:11.5px;color:var(--muted)">產業常識(待核)</td><td><select class="mkt-sel" data-code="宏將傳媒" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>點鑽整合行銷</b></td><td style="font-size:12px">整合行銷</td><td style="font-size:12px">資料庫窗口 3 位</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="點鑽整合行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>心思維整合行銷</b></td><td style="font-size:12px">行銷顧問</td><td style="font-size:12px">資料庫窗口 2 位</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="心思維整合行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>粉多任務/春樹科技</b></td><td style="font-size:12px">數位行銷</td><td style="font-size:12px">資料庫窗口 5 位</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="粉多任務/春樹科技" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>Cheil 第一企劃</b></td><td style="font-size:12px">廣告代理</td><td style="font-size:12px">三星系・4A 會員</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫+4A</td><td><select class="mkt-sel" data-code="Cheil 第一企劃" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>台北數位集團</b></td><td style="font-size:12px">數位廣告</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="台北數位集團" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>聖洋科技(cacaFly)</b></td><td style="font-size:12px">數位廣告</td><td style="font-size:12px">4A 會員・Meta 代理指標</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫+4A</td><td><select class="mkt-sel" data-code="聖洋科技(cacaFly)" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>貝殼放大</b></td><td style="font-size:12px">群眾募資行銷</td><td style="font-size:12px">募資行銷龍頭</td><td style="font-size:12px"><span style="color:#0ca30c">常操作社會/環境議題專案</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="貝殼放大" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>笨道策展(浪人祭)</b></td><td style="font-size:12px">策展</td><td style="font-size:12px">大型音樂祭策展</td><td style="font-size:12px"><span style="color:#0ca30c">浪人祭以永續海洋為核心</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="笨道策展(浪人祭)" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>有趣餐飲行銷</b></td><td style="font-size:12px">餐飲活動</td><td style="font-size:12px">資料庫窗口 3 位</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="有趣餐飲行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>瀚世比運動行銷</b></td><td style="font-size:12px">運動行銷</td><td style="font-size:12px">運動賽事活動</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="瀚世比運動行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>好園地</b></td><td style="font-size:12px">展覽活動企劃</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="好園地" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>錨點影音整合行銷</b></td><td style="font-size:12px">影音行銷</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="錨點影音整合行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>張飛創意行銷</b></td><td style="font-size:12px">活動執行</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="張飛創意行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>普拉瑞斯創意整合</b></td><td style="font-size:12px">整合行銷</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="普拉瑞斯創意整合" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>全網行銷</b></td><td style="font-size:12px">數位電商</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="全網行銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>寰樂創意</b></td><td style="font-size:12px">展演策劃</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="寰樂創意" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>阿諾行銷企劃</b></td><td style="font-size:12px">行銷企劃</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="阿諾行銷企劃" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>易境永續設計</b></td><td style="font-size:12px">永續設計</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:#0ca30c">本業即永續設計</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="易境永續設計" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>都頡行銷/苑手作</b></td><td style="font-size:12px">行銷+永續手作</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:#0ca30c">永續手作 DIY 資源</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="都頡行銷/苑手作" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr><tr><td><b style="color:#d03b3b;font-size:11.5px">暖名單</b></td><td><b>睿能創意營銷</b></td><td style="font-size:12px">營銷</td><td style="font-size:12px">資料庫有窗口</td><td style="font-size:12px"><span style="color:var(--muted)">—</span></td><td><span class="tag t-win">暖</span></td><td style="font-size:11.5px;color:var(--muted)">內部資料庫</td><td><select class="mkt-sel" data-code="睿能創意營銷" style="font-size:12px;padding:2px 4px;border-radius:6px"><option value="模板">模板</option><option value="半客製">半客製</option><option value="全客製">全客製</option></select></td></tr>
+    </table></div>
+    <p class="cap">「產業常識(待核)」者為業界知名但本輪未逐一查證,聯繫前請先確認;暖名單的窗口在人脈資料庫/0708 檔中。</p>
+  </div>
+</section>
+</div><!-- /tab-mkt -->
+
+<div id="tab-cust" class="tabpane">
+<section>
+  <div class="eyebrow">現有客戶分析</div>
+  <h2>現有客戶分析</h2>
+  <p class="sub" style="margin-bottom:18px">上半為 2026 年成交實績與各產業表現；下半為現有 448 家客戶的結構，以及各類客戶對應可推的循環服務模組。</p>
+
+<!-- HERO -->
+<section>
+  <div class="kpis">
+    <div class="kpi"><div class="v">88</div><div class="l">家 接觸客戶</div><div class="n">2026 累計進線</div></div>
+    <div class="kpi"><div class="v">25</div><div class="l">家 成交</div><div class="n">整體成交率 28%</div></div>
+    <div class="kpi"><div class="v">$5.30M</div><div class="l">已回簽金額</div><div class="n">37 案 · 均價 $143K</div></div>
+    <div class="kpi"><div class="v">43</div><div class="l">家 熱線待收</div><div class="n">接觸中 30＋報價中 13</div></div>
+  </div>
+</section>
+
+<!-- PART A -->
+<section>
+  <h3 style="font-size:17px;margin:10px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)">一、2026 成交實績：錢從哪一群人來</h3>
+
+  <div class="card" style="margin-bottom:14px">
+    <h3>2026 業績達成進度（行銷部 KPI · 至 6 月）</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="v">$5.0M</div><div class="l">年度營收目標</div><div class="n">含稅</div></div>
+      <div class="kpi"><div class="v">$2.15M</div><div class="l">1–6 月實際</div><div class="n">已認列營收</div></div>
+      <div class="kpi"><div class="v" style="color:var(--good)">107%</div><div class="l">上半年達成率</div><div class="n">目標 $2.0M · 超標</div></div>
+      <div class="kpi"><div class="v">43%</div><div class="l">佔年度目標</div><div class="n">已完成 $2.15M／$5.0M</div></div>
+    </div>
+    <div class="wide-scroll" style="margin-top:12px"><table>
+      <tr><th>月份</th><th class="n">月目標</th><th class="n">實際營收</th><th class="n">達成率</th></tr>
+      <tr><td>1 月</td><td class="n">$0</td><td class="n">$11,700</td><td class="n" style="color:var(--good)">達標</td></tr>
+      <tr><td>2 月</td><td class="n">$250,000</td><td class="n">$202,420</td><td class="n">81%</td></tr>
+      <tr><td>3 月</td><td class="n">$250,000</td><td class="n">$300,700</td><td class="n" style="color:var(--good)">120%</td></tr>
+      <tr><td>4 月</td><td class="n">$400,000</td><td class="n">$347,731</td><td class="n">87%</td></tr>
+      <tr><td>5 月</td><td class="n">$550,000</td><td class="n">$393,905</td><td class="n">72%</td></tr>
+      <tr><td>6 月</td><td class="n">$550,000</td><td class="n">$889,600</td><td class="n" style="color:var(--good)"><b>162%</b></td></tr>
+      <tr style="background:#eef1ef"><td><b>累計</b></td><td class="n"><b>$2,000,000</b></td><td class="n"><b>$2,146,056</b></td><td class="n" style="color:var(--good)"><b>107%</b></td></tr>
+    </table></div>
+    <p class="cap">6 月單月 $889,600 創上半年新高（日月光肩背袋 $650,000 為主力）。7–12 月目標合計 $2.85M，下半年為衝刺期。</p>
+  </div>
+
+  <div class="card">
+    <div class="two">
+      <div>
+        <h3>各產業 接觸家數</h3>
+        <div class="bars">
+          <div class="row"><div class="name">科技/半導體</div><div class="track"><div class="fill blue" style="width:100%">36</div></div></div>
+          <div class="row"><div class="name">品牌消費</div><div class="track"><div class="fill blue" style="width:58.3%">21</div></div></div>
+          <div class="row"><div class="name">其他(設計/行銷)</div><div class="track"><div class="fill blue" style="width:44.4%">16</div></div></div>
+          <div class="row"><div class="name">醫療</div><div class="track"><div class="fill blue" style="width:19.4%">7</div></div></div>
+          <div class="row"><div class="name">政府/製造</div><div class="track"><div class="fill blue" style="width:5.6%">各2</div></div></div>
+          <div class="row"><div class="name">零售/金融/教育/交通</div><div class="track"><div class="fill blue" style="width:11.1%">各1</div></div></div>
+        </div>
+      </div>
+      <div>
+        <h3>各產業 成交率</h3>
+        <div class="bars">
+          <div class="row"><div class="name">政府/博覽</div><div class="track"><div class="fill aqua" style="width:50%">50%</div></div></div>
+          <div class="row"><div class="name">科技/半導體</div><div class="track"><div class="fill aqua" style="width:39%">39%</div></div></div>
+          <div class="row"><div class="name">品牌消費</div><div class="track"><div class="fill aqua" style="width:33%">33%</div></div></div>
+          <div class="row"><div class="name">醫療</div><div class="track"><div class="fill aqua" style="width:14%">14%</div></div></div>
+          <div class="row"><div class="name">其他(設計/行銷)</div><div class="track"><div class="fill aqua" style="width:12%">12%</div></div></div>
+        </div>
+        <p class="cap">政府/博覽樣本僅 2 家,成交率參考性低；真正「量大又會成交」的是科技/半導體(36 家、39%)。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h3>銷售漏斗現況</h3>
+      <div class="bars">
+        <div class="row"><div class="name">成交 <span class="tag t-win">$5.30M</span></div><div class="track"><div class="fill g" style="width:83%">25</div></div></div>
+        <div class="row"><div class="name">接觸中</div><div class="track"><div class="fill d" style="width:100%">30</div></div></div>
+        <div class="row"><div class="name">報價中</div><div class="track"><div class="fill blue" style="width:43%">13</div></div></div>
+        <div class="row"><div class="name">失敗/放棄</div><div class="track"><div class="fill gray" style="width:53%">16</div></div></div>
+      </div>
+      <p class="cap">43 家仍在熱線(接觸＋報價),下半年需持續跟進、加速推動成交的既有管線。</p>
+    </div>
+    <div class="card">
+      <h3>成交金額 依商品類型</h3>
+      <div class="bars">
+        <div class="row"><div class="name">標準再生商品</div><div class="barwrap"><div class="track"><div class="fill blue" style="width:100%"></div></div><div class="lbl-out">$2,747,000</div></div></div>
+        <div class="row"><div class="name">循環整合</div><div class="barwrap"><div class="track"><div class="fill blue" style="width:57.5%"></div></div><div class="lbl-out">$1,580,868</div></div></div>
+        <div class="row"><div class="name">低毛利商品</div><div class="barwrap"><div class="track"><div class="fill blue" style="width:24.7%"></div></div><div class="lbl-out">$678,200</div></div></div>
+        <div class="row"><div class="name">整合+再生</div><div class="barwrap"><div class="track"><div class="fill blue" style="width:9.8%"></div></div><div class="lbl-out">$270,000</div></div></div>
+      </div>
+      <p class="cap">標準再生商品金額最大（15 案 $2.75M）；循環整合案均最高（$225,838）；低毛利(垃圾袋/太空袋)案均僅 $56,516。合計 37 案 $5.30M。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Top 成交客戶（依客戶合計 · 未稅 $200,000 以上）</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>客戶</th><th>產業</th><th>案型</th><th class="n">金額</th></tr>
+      <tr><td>美光（回收箱＋森活節禮品/活動·3 案）</td><td>半導體</td><td>企業整合＋活動禮品</td><td class="n">$1,150,000</td></tr>
+      <tr><td>京元電子（棒球帽＋三角錐/連桿·5 案）</td><td>半導體</td><td>員工禮品＋工業再生件</td><td class="n">$916,500</td></tr>
+      <tr><td>日月光（兩用手提肩背袋）</td><td>半導體</td><td>活動禮品</td><td class="n">$650,000</td></tr>
+      <tr><td>ELLE × 遠百美妝（瓶器清運+回收）</td><td>品牌/媒體</td><td>回收聯名</td><td class="n">$407,500</td></tr>
+      <tr><td>南茂科技（太空袋＋垃圾袋·6 案）</td><td>半導體</td><td>廠內包材回收</td><td class="n">$347,600</td></tr>
+      <tr><td>膳魔師 THERMOS（收納袋＋聯名回收·2 案）</td><td>品牌消費</td><td>循環商品＋聯名</td><td class="n">$285,000</td></tr>
+      <tr><td>大兵市集（中台灣燈會清運+存錢筒）</td><td>品牌消費</td><td>循環整合</td><td class="n">$270,000</td></tr>
+      <tr><td>Curves 韻智（酒精噴霧）</td><td>健身/品牌</td><td>標準再生</td><td class="n">$218,400</td></tr>
+    </table></div>
+    <p class="cap">依「客戶合計」列出未稅 $200,000 以上共 8 家（多筆的以合計計）；這 8 家合計 $4.25M，佔已回簽 $5.30M 的 <b>80%</b>。前二大均為半導體廠（美光、京元）。</p>
+  </div>
+
+  <div class="hl">
+    <b>五個結論。</b>
+    <ul class="clean" style="margin-top:8px">
+      <li><b>科技/半導體 = 主戰場。</b>佔漏斗 41%（36 家）、成交率最高（39%）、貢獻金額最大（$2.23M+）。這一群「量大、會買、單價高」三者兼得。</li>
+      <li><b>最會成交的產品是「員工活動禮品」。</b>家庭日／環境月／永續日禮品單案 $69K–690K，科技廠 ESG／福委會有預算、每年固定要買 —— 可複製、可回購。</li>
+      <li><b>散客(設計/行銷公司、個人洽詢)是黑洞。</b>「其他」16 家只成交 2 家(12%),吃掉時間卻不出單 —— 下半年應收斂。</li>
+      <li><b>產品要「包進循環行銷服務」一起賣。</b>單賣再生商品是一次性買賣；把產品包進回收活動／循環行銷專案(家庭日、環境月、聯名回收),營收與品牌影響力才有延續性、能相互加乘 —— 也才展現大豐的整合價值,而不只是做商品交易。</li>
+      <li><b>減碳數據是隱藏武器,陌生開發要主打。</b>這份資料看不出來,但不論產品或回收箱服務,客戶現在都非常在意減碳數據。我們能提供「回收 vs 焚燒」減碳效益、低碳物流清運、「再生料 vs 新料」減碳效益 —— 這些是競爭優勢,開發新客時應著重呈現。</li>
+    </ul>
+  </div>
+</section>
+
+  <h3 style="font-size:17px;margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)">二、現有 448 家客戶結構 × 該推的服務</h3>
+  <p class="sub" style="margin-bottom:14px">不以成交狀態分群(部分為 2026 前已成交、系統無資料,不代表沒合作)。改從「客戶屬性」出發,對照四大循環行銷服務模組,決定推什麼給誰。來源：客戶總表 448 家。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">448</div><div class="l">現有客戶總數</div><div class="n">客戶總表全部</div></div>
+    <div class="kpi"><div class="v">127</div><div class="l">企業／科技端</div><div class="n">B2B 92＋重要客戶 35</div></div>
+    <div class="kpi"><div class="v">168</div><div class="l">消費品牌端</div><div class="n">B2C 137＋異業品牌 31</div></div>
+    <div class="kpi"><div class="v">133</div><div class="l">機構／媒體端</div><div class="n">官學研 85＋媒體 48</div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>四大循環行銷服務模組（202605 大豐環保簡介）</h3>
+    <div class="mods">
+      <div class="mod m1"><div class="mh"><span class="mn">01</span>現場體驗活動</div><div class="ms">循環主題策展 · 環保 DIY 工作坊 · 永續議題講座 · 現場體驗</div></div>
+      <div class="mod m2"><div class="mh"><span class="mn">02</span>環保知識教育</div><div class="ms">循環教育桌遊 · 線上互動學堂 · 社群議題溝通 · 環保知識教育</div></div>
+      <div class="mod m3"><div class="mh"><span class="mn">03</span>循環商品採購</div><div class="ms">ESG 禮品採購 · 客製再生開發 · 品牌聯名商品 · 循環商品採購</div></div>
+      <div class="mod m4"><div class="mh"><span class="mn">04</span>企業整合方案</div><div class="ms">品牌回收箱計畫 · 企業閉循環專案 · 會員點數合作 · 企業整合方案</div></div>
+    </div>
+    <p class="cap">將環保行動模組化,協助企業品牌快速規劃、落地執行永續行動 —— 從教育到回收、從線下到線上。</p>
+  </div>
+
+  <div class="card">
+    <h3>客戶屬性分佈（主分類 · 448 家）</h3>
+    <div class="bars">
+      <div class="row"><div class="name">客戶-B2C</div><div class="track"><div class="fill blue" style="width:100%">137</div></div></div>
+      <div class="row"><div class="name">客戶-B2B</div><div class="track"><div class="fill blue" style="width:67.2%">92</div></div></div>
+      <div class="row"><div class="name">官學研</div><div class="track"><div class="fill blue" style="width:62%">85</div></div></div>
+      <div class="row"><div class="name">媒體</div><div class="track"><div class="fill blue" style="width:35%">48</div></div></div>
+      <div class="row"><div class="name">重要客戶</div><div class="track"><div class="fill blue" style="width:25.5%">35</div></div></div>
+      <div class="row"><div class="name">異業品牌</div><div class="track"><div class="fill blue" style="width:22.6%">31</div></div></div>
+      <div class="row"><div class="name">廠商/國際/組織/封存</div><div class="track"><div class="fill blue" style="width:14.6%">20</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>客戶屬性 × 建議推廣的服務模組</h3>
+    <div class="wide-scroll"><table>
+      <tr><th>客戶屬性</th><th class="n">家數</th><th>代表客戶</th><th>首推模組</th><th>次推</th><th>破冰切入</th></tr>
+      <tr>
+        <td>客戶-B2B<br>(科技/製造)</td><td class="n">92</td>
+        <td>京元、友達、南茂、華邦、矽品</td>
+        <td><span class="mm mm3">③循環商品採購</span>(家庭日/環境月 ESG 禮品) ＋ <span class="mm mm4">④企業整合方案</span>(廠內回收箱/閉循環)</td>
+        <td><span class="mm mm2">②教育</span>(員工永續)</td>
+        <td>同業家庭日禮品案例＋減碳數據</td>
+      </tr>
+      <tr>
+        <td>重要客戶<br>(既有大戶)</td><td class="n">35</td>
+        <td>台積電、群聯、美光、日月光、Adidas、雅詩蘭黛</td>
+        <td><span class="mm mm4">④企業整合方案</span>(年約整合) ＋ <span class="mm mm3">③客製再生/聯名</span></td>
+        <td><span class="mm mm1">①現場體驗</span>(環境月大型活動)</td>
+        <td>深化年約,一次包多模組</td>
+      </tr>
+      <tr>
+        <td>客戶-B2C ＋ 異業品牌<br>(消費品牌)</td><td class="n">168</td>
+        <td>膳魔師、LUSH、MUJI、資生堂、家樂福</td>
+        <td><span class="mm mm1">①現場體驗活動</span>(通路回收市集/策展) ＋ <span class="mm mm3">③品牌聯名商品</span></td>
+        <td><span class="mm mm4">④品牌回收箱/會員點數</span></td>
+        <td>門市/通路回收活動＋聯名曝光</td>
+      </tr>
+      <tr>
+        <td>媒體<br>(聯名曝光)</td><td class="n">48</td>
+        <td>ELLE、VOGUE、Marie Claire、天下</td>
+        <td><span class="mm mm1">①現場體驗活動</span>(聯名市集/策展) ＋ <span class="mm mm3">③品牌聯名商品</span></td>
+        <td>—</td>
+        <td>潮環保市集聯名(Marie Claire 案例)</td>
+      </tr>
+      <tr>
+        <td>官學研<br>(政府/學校/NGO)</td><td class="n">85</td>
+        <td>嘉義環保局、台大、慈濟、環境部</td>
+        <td><span class="mm mm2">②環保知識教育</span>(講座/桌遊/DIY) ＋ <span class="mm mm1">①現場體驗</span>(策展/市集)</td>
+        <td><span class="mm mm4">④公部門回收計畫</span></td>
+        <td>減塑市集＋回收教育(嘉義環保局案例)</td>
+      </tr>
+      <tr>
+        <td>廠商/國際/組織/封存</td><td class="n">20</td>
+        <td>—</td><td>個案評估</td><td>—</td><td>—</td>
+      </tr>
+    </table></div>
+  </div>
+
+  <div class="hl">
+    <b>四句話總結：</b>
+    <ul class="clean" style="margin-top:8px">
+      <li><b>企業/科技端</b>主打 <span class="mm mm3">③商品</span>＋<span class="mm mm4">④整合</span> —— 高單價、可回購。</li>
+      <li><b>消費品牌與媒體端</b>主打 <span class="mm mm1">①現場體驗</span>＋<span class="mm mm3">③聯名</span> —— 帶曝光、公關價值。</li>
+      <li><b>官學研</b>主打 <span class="mm mm2">②教育</span>＋<span class="mm mm1">①策展</span> —— 深化理念、扎根落地。</li>
+      <li><b>核心心法：</b>把每次接觸從「賣一個產品」升級成「推一個服務模組」,營收與影響力才有延續與加乘 —— 呼應客戶屬性分析的第 4 個結論。</li>
+    </ul>
+  </div>
+</section>
+</div><!-- /tab-cust -->
+
+
+<div class="foot">
+  分析基礎：2026 KPI 目標指標-行銷部（循環服務總表追蹤 88 家、總回簽報價金額 30 案）＋ 大豐客戶資料庫_業務開發版_0706（客戶總表 448 家）。成交率＝確認合作／該產業接觸家數；金額為未稅回簽。現有客戶總表依「觸及狀態」分群,重要客戶區部分 2026 成交狀態尚未回寫。本頁三分頁、可離線開啟、支援深色模式。
+</div>
+
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  var panes=document.querySelectorAll('.tabpane');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected', x===t ? 'true':'false');});
+      panes.forEach(function(p){p.classList.toggle('active', p.id===t.dataset.pane);});
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var KEY='edm_tier_mkt_';
+  var sels=document.querySelectorAll('#tab-mkt .mkt-sel');
+  var CLR={'模板':'#f1f1f4','半客製':'#dbeafe','全客製':'#fde68a'};
+  function paint(s){s.style.background=CLR[s.value]||'#f1f1f4';}
+  function stats(){
+    var c={'模板':0,'半客製':0,'全客製':0};
+    sels.forEach(function(s){c[s.value]++;});
+    var el=document.getElementById('mkt-stats');
+    if(el) el.innerHTML='<b>模板</b> '+c['模板']+' 家　·　<b style="color:#2a78d6">半客製</b> '+c['半客製']+' 家　·　<b style="color:#b45309">全客製</b> '+c['全客製']+' 家';
+  }
+  sels.forEach(function(s){
+    var saved=localStorage.getItem(KEY+s.dataset.code);
+    if(saved) s.value=saved;
+    paint(s);
+    s.addEventListener('change',function(){localStorage.setItem(KEY+s.dataset.code,s.value);paint(s);stats();});
+  });
+  stats();
+})();
+</script>
+
+<script>
+/* ===== 自動同步 Google 試算表數據（經 Apps Script Web App，JSONP 免跨網域問題） =====
+   ★只需設定一次：把 WEBAPP_URL 換成你的 Web App 網址（貼在 Apps Script TRACK_URL 的那組，/exec 結尾） */
+
+function dfSet(id, val){ var el=document.getElementById(id); if(el) el.innerHTML=val; }
+
+function dfStats(d){
+  var st=document.getElementById('s-status');
+  if(!d || d.error){ if(st){ st.textContent='資料讀取失敗：'+((d&&d.error)||'無回應')+'（請確認 Web App 網址與部署權限）'; st.style.color='#d03b3b'; } return; }
+
+  /* 週一開會看的是上週數據；若 Apps Script 尚未更新（無「上週」），暫以「本週」代替 */
+  var w=d.periods['上週']||d.periods['本週']||{sent:0,open:0,click:0,reply:0};
+  dfSet('s-week-sent', w.sent); dfSet('s-week-open', w.open+'%');
+  dfSet('s-week-click', w.click+'%'); dfSet('s-week-reply', w.reply+'%');
+  dfSet('h-sent', w.sent);
+  dfSet('h-int', (d.interested&&d.interested.length)||0);
+
+  ['今日','昨日','上週','本週','本月','本季','今年','累計'].forEach(function(p){
+    var v=d.periods[p]; if(!v) return;
+    var b=(p==='累計')?['<b>','</b>']:['',''];
+    dfSet('d-'+p+'-sent', b[0]+v.sent+b[1]);
+    dfSet('d-'+p+'-open', b[0]+v.open+'%'+b[1]);
+    dfSet('d-'+p+'-click',b[0]+v.click+'%'+b[1]);
+    dfSet('d-'+p+'-reply',b[0]+v.reply+'%'+b[1]);
+  });
+
+  var mw=document.getElementById('s-months');
+  if(mw){
+    if(d.months && d.months.length){
+      mw.innerHTML=d.months.map(function(m,i){
+        var p=m.key.split('-'); var label=p[0]+' 年 '+Number(p[1])+' 月';
+        return '<details'+(i===d.months.length-1?' open':'')+'>'+
+          '<summary>📅 '+label+'　<span style="font-weight:400;color:var(--muted);font-size:13px">寄出 '+m.sent+' 封</span><span class="chev">›</span></summary>'+
+          '<div class="dbody"><div class="wide-scroll"><table>'+
+          '<tr><th class="n">寄出</th><th class="n">開信率</th><th class="n">點擊率</th><th class="n">回覆率</th></tr>'+
+          '<tr><td class="n">'+m.sent+'</td><td class="n">'+m.open+'%</td><td class="n">'+m.click+'%</td><td class="n">'+m.reply+'%</td></tr>'+
+          '</table></div></div></details>';
+      }).join('');
+    }else{
+      mw.innerHTML='<p style="margin:0;font-size:13px;color:var(--muted)">尚無每月數據（需更新 Apps Script 後重新部署）</p>';
+    }
+  }
+
+  var tb=document.getElementById('s-templates');
+  if(tb){ tb.innerHTML=d.templates.map(function(r){
+    return '<tr><td>'+r.label+'</td><td class="n">'+r.sent+'</td><td class="n">'+r.open+'%</td><td class="n">'+r.click+'%</td><td class="n">'+r.reply+'%</td></tr>';}).join(''); }
+
+  dfSet('s-interested', (d.interested && d.interested.length)
+    ? d.interested.map(function(n){return '・'+n;}).join('<br>')
+    : '（上週尚無「有興趣」回覆）');
+
+  if(d.pipeline){ var p=d.pipeline;
+    dfSet('p-total',p.total); dfSet('p-pending',p.pending);
+    dfSet('p-sent',p.sent); dfSet('p-replied',p.replied); dfSet('p-unsub',p.unsub); }
+
+  if(st){ st.textContent='數據截至：'+d.updated; st.style.color=''; }
+}
+
+dfStats({"updated": "2026/08/10（快照）", "periods": {"今日": {"sent": 30, "open": 3.3, "click": 3.3, "reply": 0.0}, "昨日": {"sent": 0, "open": 0, "click": 0, "reply": 0}, "上週": {"sent": 120, "open": 36.7, "click": 19.2, "reply": 1.7}, "本週": {"sent": 30, "open": 3.3, "click": 3.3, "reply": 0.0}, "本月": {"sent": 150, "open": 30.0, "click": 16.0, "reply": 1.3}, "本季": {"sent": 327, "open": 37.0, "click": 22.3, "reply": 0.6}, "今年": {"sent": 327, "open": 37.0, "click": 22.3, "reply": 0.6}, "累計": {"sent": 327, "open": 37.0, "click": 22.3, "reply": 0.6}}, "months": [{"key": "2026-07", "sent": 177, "open": 42.9, "click": 27.7, "reply": 0.0}, {"key": "2026-08", "sent": 150, "open": 30.0, "click": 16.0, "reply": 1.3}], "templates": [{"key": "EDM_01", "label": "科技電子", "sent": 183, "open": 35.5, "click": 22.4, "reply": 0.5}, {"key": "EDM_02", "label": "金融保險", "sent": 26, "open": 26.9, "click": 26.9, "reply": 0.0}, {"key": "EDM_03", "label": "傳產製造", "sent": 54, "open": 40.7, "click": 18.5, "reply": 1.9}, {"key": "EDM_04", "label": "食品生技", "sent": 10, "open": 30.0, "click": 30.0, "reply": 0.0}, {"key": "EDM_05", "label": "營造航運", "sent": 32, "open": 53.1, "click": 31.2, "reply": 0.0}, {"key": "EDM_06", "label": "消費零售", "sent": 22, "open": 31.8, "click": 9.1, "reply": 0.0}], "interested": ["智邦科技", "大台北區瓦斯"], "pipeline": {"total": 1995, "pending": 263, "sent": 325, "replied": 2, "unsub": 0}});
+</script>
+</body>
+</html>
