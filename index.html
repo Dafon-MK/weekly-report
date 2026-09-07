@@ -164,7 +164,7 @@ ul.chk li b{color:var(--ink);font-weight:650}
   <div class="hero-band">
     <div class="t">上 週 重 點</div>
     <div class="row">
-      <div class="m">上半年業績達成率　<b>107%</b>　<span style="opacity:.8">超標</span></div>
+      <div class="m">上半年業績達成率　<b>142%</b>　<span style="opacity:.8">超標</span></div>
       <div class="m">上週寄出　<b><span id="h-sent">–</span></b> 封</div>
       <div class="m">跟進中客戶　<b>5</b> 家</div>
     </div>
@@ -182,19 +182,31 @@ ul.chk li b{color:var(--ink);font-weight:650}
   <!-- ★每週更新 3：本期完成事項 -->
   <div class="card acc-green" style="margin-top:14px">
     <h3><span class="ic">✅</span>上次報告至今 · 已完成</h3>
-    <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink)"><b>一、上次規劃的四個項目，皆已完成</b></p>
     <ul class="chk">
-      <li><b>製作 EDM 簡圖</b>　採「單張主視覺＋文字內文」形式，避免整封圖片被封鎖或判為垃圾信</li>
-      <li><b>優化電郵模板內容</b>　依 6 大產業各撰寫一套，每套含兩版主旨可測試</li>
-      <li><b>進行第一波寄送</b>　目前以每工作日 30 封的節奏持續寄送</li>
-      <li><b>蒐集行銷活動公司名單</b>　完成 73 家，並另寫一套通路夥伴專用模板</li>
+      <li>7/24～8/14 共發送 <b>443</b> 封、開信率 <b>41%</b>、點擊率 <b>20.2%</b>、回覆率 <b>1.5%</b>，<b>第一階段開發信件發送完畢</b>。</li>
     </ul>
-    <p style="margin:14px 0 8px;font-size:13.5px;color:var(--ink)"><b>二、原規劃外另完成的項目</b></p>
-    <ul class="chk">
-      <li><b>開發名單擴充：</b>透過證交所 ESG 平台取得 1,800 餘家上市櫃公司永續報告書專責窗口 email 與報告書網址；新增 1,744 家名單（已排除與既有 238 家重複者），並依 6 大產業完成分類。同時補齊原 238 家缺漏的窗口姓名、職稱與總機電話。</li>
-      <li><b>開發流程自動化：</b>自動寄送、開信與點擊追蹤（已完成部署驗證）、回信自動偵測與分類（有興趣者即時通知並產生回覆草稿）、未回覆者一個月後自動追蹤信、成效報表每晚自動更新並於每週日寄送摘要。</li>
-      <li><b>廣告投放協作：</b>檢視 SEO 同事的 Google 廣告企畫書 v3.2，提出書面建議調整說明；其中一項為廣告否定關鍵字將「家庭日」排除，而家庭日禮品為今年前兩大成交案來源，建議調整。</li>
-    </ul>
+  </div>
+
+  <!-- ★每週更新 5：回覆客戶開發進度（手動更新） -->
+  <div class="card acc-green">
+    <h3><span class="ic">🤝</span>回覆客戶 · 開發進度 <span style="font-weight:400;font-size:12px;color:var(--muted)">（截至 2026/09/07，手動更新）</span></h3>
+    <div class="wide-scroll"><table>
+      <tr><th>公司</th><th>目前狀態</th><th>下一步</th></tr>
+      <tr><td><b>遠東銀行</b></td><td><span class="tag" style="background:var(--good);color:#fff">實體會議</span></td><td>已安排 9/9 實體會議，說明循環服務方案</td></tr>
+      <tr><td><b>星通資訊</b></td><td><span class="tag" style="background:var(--good);color:#fff">線上會議</span></td><td>已安排線上會議，說明循環服務方案</td></tr>
+      <tr><td><b>大台北瓦斯</b></td><td><span class="tag" style="background:var(--blue);color:#fff">轉企專</span></td><td>已轉交企業專案窗口接手跟進</td></tr>
+      <tr><td><b>興富發</b></td><td><span class="tag" style="background:var(--warn);color:#fff">待追蹤</span></td><td>窗口回覆請九月中再聯繫，排程 9/15 前後回訪</td></tr>
+      <tr><td><b>智邦科技</b></td><td><span class="tag" style="background:var(--muted);color:#fff">暫無需求</span></td><td>列入名單保留，年底前不主動追蹤</td></tr>
+    </table></div>
+    <p class="cap" style="margin-top:8px">5 家回覆中，2 家進入會議（1 實體、1 線上）、1 家轉企專、1 家待追蹤、1 家暫無需求。寄送已暫停，目前以回覆客戶跟進為主。</p>
+  </div>
+
+  <div class="card acc-gray">
+    <h3><span class="ic">📋</span>名單管線狀態 <span style="font-weight:400;font-size:12px;color:var(--muted)">（自動同步）</span></h3>
+    <div class="wide-scroll"><table>
+      <tr><th class="n">總名單</th><th class="n">待寄</th><th class="n">已寄出</th><th class="n">已回覆</th></tr>
+      <tr><td class="n" id="p-total">–</td><td class="n" id="p-pending">–</td><td class="n" id="p-sent">–</td><td class="n"><b>5</b></td></tr>
+    </table></div>
   </div>
 
   <div class="card acc-blue">
@@ -209,7 +221,6 @@ ul.chk li b{color:var(--ink);font-weight:650}
     </table></div>
   </div>
 
-  <!-- ★每週更新 4：下階段預計執行 -->
   <div class="card acc-amber">
     <h3><span class="ic">🎯</span>下階段預計執行</h3>
     <ul class="clean">
@@ -219,100 +230,8 @@ ul.chk li b{color:var(--ink);font-weight:650}
       <li>完成追蹤信內容與圖片素材。</li>
       <li>與 SEO 同事對齊廣告調整方向，使廣告與陌生開發鎖定同一客群。</li>
       <li>啟動行銷活動公司（73 家）的通路夥伴開發。</li>
-      <li><b>Apollo／LinkedIn 驗證：</b>先以免費額度將已建立的 14 位具名窗口寄出並追蹤成效，與一般名單回覆率對照後，再評估是否付費擴大（詳見下方收合區塊）。</li>
+      <li><b>Apollo／LinkedIn 驗證：</b>先以免費額度將已建立的 14 位具名窗口寄出並追蹤成效，與一般名單回覆率對照後，再評估是否付費擴大。</li>
     </ul>
-  </div>
-
-
-  <details>
-    <summary>🔎 Apollo × LinkedIn 陌生開發｜進度、費用與成效評估<span class="chev">›</span></summary>
-    <div class="dbody">
-      <p class="sub" style="margin:6px 0 14px;font-size:13.5px">證交所／MOPS 名單取得的多為<b>公司層級的永續共用信箱</b>；Apollo 可取得<b>具名的決策者與職稱</b>，用於 email 與 LinkedIn 雙管道接觸，作為大型目標客戶的精準補強。</p>
-
-      <p style="margin:0 0 6px;font-size:13.5px;color:var(--ink2)"><b>一、目前進度</b></p>
-      <div class="wide-scroll"><table>
-        <tr><th>項目</th><th class="n">數量</th><th>說明</th></tr>
-        <tr><td>具名窗口</td><td class="n">14 位</td><td>涵蓋 10 家公司</td></tr>
-        <tr><td>涵蓋公司</td><td class="n">10 家</td><td>華碩、統一超商、和泰汽車、葡萄王生技、威剛科技、貿聯、瑞儀光電、犀牛盾、台灣福斯汽車、台灣普利司通</td></tr>
-        <tr><td>已取得 email</td><td class="n">11 位</td><td>可直接寄送開發信</td></tr>
-        <tr><td>僅有 LinkedIn</td><td class="n">3 位</td><td>統一超商 ESG Manager、華碩 Sustainability Director、華碩 ESG Communication Specialist</td></tr>
-        <tr><td>取得 LinkedIn 連結</td><td class="n">14 位</td><td>全數具備，可作為第二管道</td></tr>
-        <tr><td>個人化開場句</td><td class="n">14 則</td><td>依各窗口職掌撰寫</td></tr>
-        <tr><td>目前狀態</td><td class="n">暫停</td><td><b>尚未寄送</b>，待決定是否納入本波</td></tr>
-      </table></div>
-      <p class="cap">窗口職稱多為關鍵決策者：Director of Sustainability、Sustainability／ESG Manager、Procurement Manager、Brand Marketing Manager 等。</p>
-
-      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>二、與現有名單的差異</b></p>
-      <div class="wide-scroll"><table>
-        <tr><th>比較</th><th>證交所／MOPS 名單</th><th>Apollo 名單</th></tr>
-        <tr><td>窗口類型</td><td>公司永續信箱（多為共用信箱）</td><td><b>具名個人 ＋ 職稱</b></td></tr>
-        <tr><td>觸及管道</td><td>Email</td><td>Email ＋ <b>LinkedIn</b></td></tr>
-        <tr><td>取得成本</td><td>免費（公開資料）</td><td>需付費（額度制）</td></tr>
-        <tr><td>規模</td><td>1,982 家</td><td>依購買額度而定</td></tr>
-        <tr><td>適用定位</td><td>廣度覆蓋、量大鋪陳</td><td>精準攻堅，適合大型目標客戶</td></tr>
-      </table></div>
-
-      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>三、費用評估（Apollo.io 2026 方案）</b></p>
-      <div class="wide-scroll"><table>
-        <tr><th>方案</th><th class="n">年繳（每人／月）</th><th class="n">月繳（每人／月）</th><th class="n">額度</th><th>適用</th></tr>
-        <tr><td>Free</td><td class="n">US$0</td><td class="n">US$0</td><td class="n">少量</td><td>試用、驗證可行性</td></tr>
-        <tr><td><b>Basic</b></td><td class="n">US$49</td><td class="n">US$59</td><td class="n">30,000／年</td><td><b>一人使用建議由此評估</b></td></tr>
-        <tr><td>Professional</td><td class="n">US$79</td><td class="n">US$99</td><td class="n">48,000／年</td><td>需大量匯出與進階自動化</td></tr>
-        <tr><td>Organization</td><td class="n">US$119</td><td class="n">US$149</td><td class="n">72,000／年</td><td>最少 3 人，暫不需要</td></tr>
-      </table></div>
-      <p class="cap">換算台幣（約 NT$32／US$）：Basic 年繳約 <b>NT$1,570／月、NT$18,800／年</b>；Professional 年繳約 <b>NT$2,530／月、NT$30,300／年</b>。匯出聯絡人會消耗額度，實際費用以官網報價為準。</p>
-
-      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>四、成效是否符合預期</b></p>
-      <div class="hl" style="margin:6px 0 12px">
-        <b>目前尚無法下結論。</b>這 14 位名單<b>尚未寄送</b>，沒有開信、點擊或回覆數據，因此無法判斷 Apollo 名單是否優於現有名單。建議先以免費額度完成一輪驗證，再決定是否付費。
-      </div>
-      <div class="wide-scroll"><table>
-        <tr><th>驗證指標</th><th>判斷門檻</th><th>說明</th></tr>
-        <tr><td>具名窗口回覆率</td><td>明顯高於 1–5%</td><td>與 MOPS 一般名單回覆率對照，這是最關鍵的判準</td></tr>
-        <tr><td>進入洽談數</td><td>14 位中至少 1–2 家</td><td>具名決策者理應比共用信箱更容易約到會議</td></tr>
-        <tr><td>單次洽談取得成本</td><td>訂閱費 ÷ 洽談數</td><td>與業務自行查找窗口的時間成本比較</td></tr>
-      </table></div>
-      <p style="margin:12px 0 6px;font-size:13.5px;color:var(--ink2)"><b>建議決策流程</b></p>
-      <ul class="clean">
-        <li><b>第一步：</b>先用免費額度把這 14 位寄出並開啟追蹤，累積開信／點擊／回覆數據。</li>
-        <li><b>第二步：</b>與 MOPS 一般名單的回覆率對照。<b>若明顯較高</b> → 值得付費擴大使用；<b>若差異不大</b> → 維持免費額度、僅用於補關鍵窗口，不需訂閱。</li>
-        <li><b>第三步：</b>如決定付費，先申請 Basic 年繳（約 NT$18,800／年）並設定使用量檢核點。</li>
-      </ul>
-
-      <p style="margin:16px 0 6px;font-size:13.5px;color:var(--ink2)"><b>五、LinkedIn 開發作法</b></p>
-      <ul class="clean">
-        <li>3 位無 email 者，改以 LinkedIn 建立連結後再發送訊息；其餘 11 位可 email 與 LinkedIn 並行，提高觸及。</li>
-        <li>已備妥 LinkedIn 工具包（手動搜尋流程與訊息模板），可直接使用。</li>
-        <li><b>風險提醒：</b>LinkedIn 對自動化訊息管制嚴格，建議維持人工操作，避免帳號受限；此管道以「精準少量」為原則，不追求數量。</li>
-      </ul>
-    </div>
-  </details>
-
-  <!-- ★每週更新 5：回覆客戶開發進度（手動更新） -->
-  <div class="card acc-green">
-    <h3><span class="ic">🤝</span>回覆客戶 · 開發進度 <span style="font-weight:400;font-size:12px;color:var(--muted)">（截至 2026/09/07，手動更新）</span></h3>
-    <div class="wide-scroll"><table>
-      <tr><th>公司</th><th>目前狀態</th><th>下一步</th></tr>
-      <tr><td><b>遠東銀行</b></td><td><span class="tag" style="background:var(--good);color:#fff">線上會議</span></td><td>已安排線上會議，說明循環服務方案</td></tr>
-      <tr><td><b>星通資訊</b></td><td><span class="tag" style="background:var(--good);color:#fff">線上會議</span></td><td>已安排線上會議，說明循環服務方案</td></tr>
-      <tr><td><b>大台北瓦斯</b></td><td><span class="tag" style="background:var(--blue);color:#fff">轉企專</span></td><td>已轉交企業專案窗口接手跟進</td></tr>
-      <tr><td><b>興富發</b></td><td><span class="tag" style="background:var(--warn);color:#fff">待追蹤</span></td><td>窗口回覆請九月中再聯繫，排程 9/15 前後回訪</td></tr>
-      <tr><td><b>智邦科技</b></td><td><span class="tag" style="background:var(--muted);color:#fff">暫無需求</span></td><td>列入名單保留，年底前不主動追蹤</td></tr>
-    </table></div>
-    <p class="cap" style="margin-top:8px">5 家回覆中，2 家進入會議、1 家轉企專、1 家待追蹤、1 家暫無需求。寄送已暫停，目前以回覆客戶跟進為主。</p>
-  </div>
-
-  <div class="card acc-red">
-    <h3><span class="ic">🔥</span>上週「有興趣」回覆名單 <span style="font-weight:400;font-size:12px;color:var(--muted)">（自動同步）</span></h3>
-    <p style="margin:0;font-size:15px;color:var(--ink);line-height:1.9" id="s-interested">–</p>
-  </div>
-
-  <div class="card acc-gray">
-    <h3><span class="ic">📋</span>名單管線狀態 <span style="font-weight:400;font-size:12px;color:var(--muted)">（自動同步）</span></h3>
-    <div class="wide-scroll"><table>
-      <tr><th class="n">總名單</th><th class="n">待寄</th><th class="n">已寄出</th><th class="n">已回覆</th><th class="n">退訂</th></tr>
-      <tr><td class="n" id="p-total">–</td><td class="n" id="p-pending">–</td><td class="n" id="p-sent">–</td><td class="n" id="p-replied">–</td><td class="n" id="p-unsub">–</td></tr>
-    </table></div>
   </div>
 
   <details>
@@ -1063,13 +982,9 @@ function dfStats(d){
   if(tb){ tb.innerHTML=d.templates.map(function(r){
     return '<tr><td>'+r.label+'</td><td class="n">'+r.sent+'</td><td class="n">'+r.open+'%</td><td class="n">'+r.click+'%</td><td class="n">'+r.reply+'%</td></tr>';}).join(''); }
 
-  dfSet('s-interested', (d.interested && d.interested.length)
-    ? d.interested.map(function(n){return '・'+n;}).join('<br>')
-    : '（上週尚無「有興趣」回覆）');
-
   if(d.pipeline){ var p=d.pipeline;
     dfSet('p-total',p.total); dfSet('p-pending',p.pending);
-    dfSet('p-sent',p.sent); dfSet('p-replied',p.replied); dfSet('p-unsub',p.unsub); }
+    dfSet('p-sent',p.sent); }
 
   if(st){ st.textContent='數據已同步｜試算表更新時間：'+d.updated; st.style.color=''; }
 }
